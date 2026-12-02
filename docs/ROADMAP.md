@@ -24,6 +24,7 @@ This is the project index for **TrialGreenifier**, the FHNW database assignment.
 - [x] Verify browser search, combined filters and source detail pages.
 - [x] Run automated route/data checks and real MySQL 8 integration in GitHub Actions; cover code-only search, existing demo compatibility and grouped charts. The workflow checks Python 3.11 and 3.12.
 - [x] Add repository instructions for future coding-agent sessions (`AGENTS.md`).
+- [x] Export a complete teacher-facing MySQL schema/data snapshot from the actual demo, with six CSV tables, checksums and reproduction instructions.
 
 ## Remaining local setup — requires the user's laptop
 

@@ -6,6 +6,8 @@ A Flask interface to the existing MySQL clinical-trial emissions database. Brows
 
 Project status and all implementation topics are tracked in [the roadmap](docs/ROADMAP.md). Repository guidance for coding-agent sessions is in [AGENTS.md](AGENTS.md); this file supplies instructions and does not install a background agent.
 
+**For the teacher:** [complete handoff package](submission/TrialGreenifier_teacher_package.zip), [reproduction guide](TEACHER_README.md), [complete MySQL demo dump](sql/TrialGreenifier_demo_dump.sql), and [table-by-table CSV snapshot with manifest](data/demo_snapshot/). The dump recreates the independent 12-study demo. Use this complete dump instead of importing the original export and additive seed. No actual clinical studies were used.
+
 **Do I need Flask to view it?** The machine running this application needs Python and the packages in `requirements.txt`, which include Flask. Install them together using the commands below. A visitor to a hosted version needs only a browser. This repository currently provides a locally runnable app, rather than a public hosted website.
 
 **Already running an earlier copy on Windows?** Follow [the update instructions](docs/updating_windows.md). Preserve `.venv`, `.env` and `instance`; install the updated requirements to add Matplotlib. The existing demo database remains compatible.

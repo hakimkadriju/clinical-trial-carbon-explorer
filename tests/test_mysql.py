@@ -59,3 +59,45 @@ def test_original_export_additive_seed_and_flask_mysql():
         with connection.cursor() as cursor:
             cursor.execute(f'DROP DATABASE IF EXISTS `{name}`')
         connection.close()
+
+
+def test_teacher_snapshot_import_recreates_every_row():
+    """Import the delivered SQL, comparing IDs/values to every delivered CSV."""
+    import csv
+    name = 'ctce_test_' + uuid.uuid4().hex
+    options = dict(host=os.environ['TEST_MYSQL_HOST'], port=int(os.getenv('TEST_MYSQL_PORT','3306')),
+        user=os.getenv('TEST_MYSQL_USER','root'), password=os.getenv('TEST_MYSQL_PASSWORD',''), charset='utf8mb4', autocommit=True)
+    connection = pymysql.connect(**options)
+    root = Path(__file__).parents[1]
+    try:
+        sql = (root/'sql/TrialGreenifier_demo_dump.sql').read_text(encoding='utf-8')
+        # Replace the two schema directives only, never target a user's schema.
+        sql = sql.replace('CREATE DATABASE `trialgreenifier_demo`',f'CREATE DATABASE `{name}`')
+        sql = sql.replace('USE `trialgreenifier_demo`',f'USE `{name}`')
+        execute_script(connection,sql)
+        with connection.cursor() as cursor:
+            for table in ['study','phase','emission_category','study_phase','source_document','emission_record']:
+                with (root/f'data/demo_snapshot/{table}.csv').open(encoding='utf-8',newline='') as file:
+                    reader = csv.reader(file)
+                    next(reader)
+                    expected = list(reader)
+                cursor.execute(f'SELECT * FROM {table} ORDER BY 1')
+                actual = cursor.fetchall()
+                assert len(actual) == len(expected)
+                for found,wanted in zip(actual,expected):
+                    if table=='emission_record':
+                        assert list(map(str,found[:3])) == wanted[:3]
+                        # Original schema stores FLOAT; compare the supplied 0.01 kg precision.
+                        assert round(found[3],2) == float(wanted[3])
+                    else:
+                        assert list(map(str,found)) == wanted
+        app = create_app({'TESTING':True,'DB_BACKEND':'mysql','MYSQL_HOST':options['host'],
+            'MYSQL_PORT':options['port'],'MYSQL_USER':options['user'],'MYSQL_PASSWORD':options['password'],'MYSQL_DATABASE':name})
+        client = app.test_client()
+        assert b'12 studies found' in client.get('/studies').data
+        assert b'1 study found' in client.get('/studies?q=ONC-001').data
+        assert client.get('/charts/studies/1.svg').status_code==200
+    finally:
+        with connection.cursor() as cursor:
+            cursor.execute(f'DROP DATABASE IF EXISTS `{name}`')
+        connection.close()

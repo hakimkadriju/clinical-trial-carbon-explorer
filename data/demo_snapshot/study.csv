@@ -1,0 +1,13 @@
+study_id,study_code,study_name
+1,MOCK-ONC-001,Aurora Oncology
+2,MOCK-CAR-002,Pulse Cardiology
+3,MOCK-DIA-003,Glucose Diabetes
+4,MOCK-IMM-004,Compass Immunology
+5,MOCK-NEU-005,Horizon Neurology
+6,MOCK-RES-006,Breathe Respiratory
+7,MOCK-DER-007,Clarity Dermatology
+8,MOCK-INF-008,Shield Infectious Disease
+9,MOCK-REN-009,Stream Renal Health
+10,MOCK-HEM-010,Beacon Hematology
+11,MOCK-OPH-011,Focus Ophthalmology
+12,MOCK-RHE-012,Motion Rheumatology

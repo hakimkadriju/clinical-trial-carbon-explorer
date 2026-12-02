@@ -1,0 +1,34 @@
+{
+  "project": "TrialGreenifier",
+  "dataset_kind": "Fully fictional teaching data; not actual registered trials",
+  "source": "Snapshot of the existing application SQLite demo database",
+  "generator": "seed.py dataset(), fixed random seed 20261202",
+  "mysql_schema": "trialgreenifier_demo",
+  "row_counts": {
+    "study": 12,
+    "phase": 3,
+    "emission_category": 5,
+    "study_phase": 36,
+    "source_document": 25,
+    "emission_record": 360
+  },
+  "total_co2_kg": "2083203.90",
+  "display_unit": "Stored co2_kg interpreted as kg CO2e for the exercise",
+  "stored_study_code_example": "MOCK-ONC-001",
+  "displayed_study_code_example": "ONC-001",
+  "sql_sha256": "4518e94c2590691de61d491494e26b5e62b56694d7d3d2a8c79d73181c3fdbc3",
+  "csv_sha256": {
+    "study.csv": "209fe07ad3040f9b3366b97b090070c098ddc9ecaffccbf8ea895bbbf22f54a5",
+    "phase.csv": "41c0fd25f1f1292def6f12eaecb558c60e2312bd6af6bf6006a8c60fd4ab8fb7",
+    "emission_category.csv": "9ce0a9ed7fec26514cb997438ab7635b70a15729acf6d203f069ae802cce7340",
+    "study_phase.csv": "d57894932413bf79dee98479607304862934574646450cdc9eb03ff23c647df1",
+    "source_document.csv": "f04c47f4fc44572bf826b76e18d556f84ac5fd4ccbadee5cf48c7f84873bab4d",
+    "emission_record.csv": "9454b5db86623eaadc298557ab328102426cd1e119841361f50782c114714e5c"
+  },
+  "notes": [
+    "The original six-row ABC1/ABC2/ABC3 dataset is not part of the independent 12-study demo.",
+    "Source-document names are labels; no physical source PDFs or clinical records exist for these generated data.",
+    "The FLOAT type is preserved from the original schema; MySQL storage may introduce small binary rounding differences.",
+    "A fresh MySQL import recreates the same records, IDs and relationships as this demo."
+  ]
+}

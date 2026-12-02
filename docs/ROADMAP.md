@@ -1,0 +1,55 @@
+# Project topics and task status
+
+This is the project index for the FHNW database assignment. The GitHub repository name remains `clinical-trial-carbon-explorer`; website branding can change independently.
+
+## Assignment implementation — completed
+
+- [x] Inspect the supplied MySQL export: all six tables, primary/foreign keys, indexes and original data.
+- [x] Retain an unchanged copy of the export for reference and isolated integration testing.
+- [x] Generate deterministic fictional mock data for all tables: 12 studies, 36 study phases, 3 phases, 5 categories, 25 source documents, 360 emission records.
+- [x] Supply an additive, serially rerunnable import that preserves existing records and IDs.
+- [x] Build the Flask backend with parameterized MySQL queries and a separate SQLite demo.
+- [x] Build homepage title, purpose text, database entry statistics and portfolio totals.
+- [x] Implement search with a Go button and browse links.
+- [x] Implement phase, category and reporting-year filters, result tables and empty states.
+- [x] Include studies with no emissions in study-name/code searches.
+- [x] Add category and reporting-year bar charts aligned with the result filters.
+- [x] Add study details, phase timelines and emission/source-document traceability.
+- [x] Add related-research links to ClinicalTrials.gov without inventing registry matches.
+- [x] Add filtered CSV export with spreadsheet formula protection.
+- [x] Provide Windows setup, MySQL connection instructions, optional Docker stack and a demonstration walkthrough.
+- [x] Save the implementation in the user's GitHub repository.
+- [x] Verify browser search, combined filters and source detail pages.
+- [x] Run automated route/data checks and real MySQL 8 integration in GitHub Actions (13 tests passed for the completed implementation).
+- [x] Add repository instructions for future coding-agent sessions (`AGENTS.md`).
+
+## Remaining local setup — requires the user's laptop
+
+- [ ] Clone/download the repository on the laptop and install the Python requirements.
+- [ ] In MySQL Workbench, select `clinical_trial_emissions` and execute `sql/mock_data_mysql.sql`.
+- [ ] Run `sql/verify_data.sql`; expected totals for the original export plus generated data are 15 studies, 3 phases, 40 study phases, 5 categories, 31 source documents and 366 emission records.
+- [ ] Configure a SELECT-only local web account and ignored `.env` connection settings.
+- [ ] Launch Flask locally and verify MySQL connectivity using the header and `/health`.
+- [ ] Rehearse the presentation using `docs/demo_walkthrough.md` and the actual MySQL connection.
+
+The cloud development session has no access to the MySQL instance on the user's laptop. Passing the isolated MySQL integration does not mean these local steps have been performed.
+
+## Website branding — decision pending
+
+- [ ] Select the public-facing name. Proposed: **TrialFootprint**; alternatives: **TrialCarbon**, **TrialScope**. These are creative suggestions; trademark and domain availability have not been checked.
+- [ ] Apply the chosen name consistently to navigation, browser titles, homepage/footer, README and project documentation.
+
+## Optional future topics — outside the current assignment implementation
+
+| Topic | Purpose / prerequisite |
+|---|---|
+| Exact registry links | Add verified registry accessions/URLs; fictional studies cannot be assigned real identifiers. Confirm whether the instructor requires exact original-record links. |
+| Scientific methodology | Store system boundaries, impact method, activity data, factors, units and provenance before claiming verified carbon estimates. |
+| Schema improvements | Plan DECIMAL precision, non-negative checks, year validation and uniqueness constraints as explicit migrations. |
+| Data editing | Define authentication, validation and permissions before adding create/update/delete forms. |
+| Public hosting | Choose a Python-capable host and database arrangement. Keep private database credentials server-side. No public deployment exists yet. |
+| Standalone coding-agent service | Optional. Current work can be executed through the existing coding session and GitHub connection; AGENTS.md alone does not run background tasks. |
+
+## Approval and progress expectations
+
+Keep progress visible. Continue within authorized scope; ask only for missing information or a consequential decision that requires it. Never ask the user to paste database passwords or API tokens into issues, code, or chat. Record real blockers and distinguish optional improvements from assignment requirements.

@@ -2,6 +2,10 @@
 
 A Flask interface to the existing MySQL clinical-trial emissions database. Browse studies, search by name or code, combine phase/category/year filters, view bar charts, inspect source documents, and export matching emission records as CSV.
 
+Project status and all implementation topics are tracked in [the roadmap](docs/ROADMAP.md). Repository guidance for coding-agent sessions is in [AGENTS.md](AGENTS.md); this file supplies instructions and does not install a background agent.
+
+**Do I need Flask to view it?** The machine running this application needs Python and the packages in `requirements.txt`, which include Flask. Install them together using the commands below. A visitor to a hosted version needs only a browser. This repository currently provides a locally runnable app, rather than a public hosted website.
+
 ## Run immediately with the independent demo
 
 Python 3.12 recommended. No MySQL credentials are needed for this first preview.

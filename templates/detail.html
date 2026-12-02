@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ study.study_name or study.study_code }} · Carbon Explorer{% endblock %}
+{% block title %}{{ study.study_name or study.study_code }} · TrialGreenifier{% endblock %}
 {% block content %}
 <a class="back-link" href="{{ url_for('studies') }}">All studies</a><section class="page-heading"><p class="eyebrow">{{ study.study_code }}{% if study.study_code.startswith('MOCK-') %} · FICTIONAL STUDY{% endif %}</p><h1>{{ study.study_name or study.study_code }}</h1><p><strong>{{ totals.kg|tonnes }} t CO₂e</strong> across {{ totals.records }} emissions records.</p><a href="{{ (study.study_name or study.study_code)|registry_url }}" target="_blank" rel="noopener noreferrer">Search related research on ClinicalTrials.gov</a><p class="muted">This opens a registry search; it does not identify this study as a registered trial.</p></section>
 <section class="phase-list" aria-label="Trial timeline">{% for p in phases %}<article><p>{{ p.phase_name }}</p><strong>{{ p.start_year if p.start_year is not none else 'Unknown' }}–{{ p.end_year if p.end_year is not none else 'Unknown' }}</strong><span>Trial timeline</span></article>{% else %}<p>No trial phases recorded.</p>{% endfor %}</section>

@@ -1,6 +1,8 @@
-# Clinical Trial Carbon Explorer
+# TrialGreenifier
 
 A Flask interface to the existing MySQL clinical-trial emissions database. Browse studies, search by name or code, combine phase/category/year filters, view bar charts, inspect source documents, and export matching emission records as CSV.
+
+**TrialGreenifier — explore the footprint of clinical research.** The website name is TrialGreenifier; the GitHub repository retains its original `clinical-trial-carbon-explorer` address.
 
 Project status and all implementation topics are tracked in [the roadmap](docs/ROADMAP.md). Repository guidance for coding-agent sessions is in [AGENTS.md](AGENTS.md); this file supplies instructions and does not install a background agent.
 

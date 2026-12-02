@@ -1,6 +1,6 @@
 # Project topics and task status
 
-This is the project index for the FHNW database assignment. The GitHub repository name remains `clinical-trial-carbon-explorer`; website branding can change independently.
+This is the project index for **TrialGreenifier**, the FHNW database assignment. The GitHub repository name remains `clinical-trial-carbon-explorer`.
 
 ## Assignment implementation — completed
 
@@ -34,10 +34,10 @@ This is the project index for the FHNW database assignment. The GitHub repositor
 
 The cloud development session has no access to the MySQL instance on the user's laptop. Passing the isolated MySQL integration does not mean these local steps have been performed.
 
-## Website branding — decision pending
+## Website branding — completed
 
-- [ ] Select the public-facing name. Proposed: **TrialFootprint**; alternatives: **TrialCarbon**, **TrialScope**. These are creative suggestions; trademark and domain availability have not been checked.
-- [ ] Apply the chosen name consistently to navigation, browser titles, homepage/footer, README and project documentation.
+- [x] Select the public-facing name: **TrialGreenifier**, chosen by the user.
+- [x] Apply the chosen name consistently to navigation, browser titles, homepage/footer, README and project documentation. Preserve the existing repository URL.
 
 ## Optional future topics — outside the current assignment implementation
 

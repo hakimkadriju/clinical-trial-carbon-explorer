@@ -1,5 +1,7 @@
 # Five-minute assignment demonstration
 
+Website name: **TrialGreenifier**. Purpose: explore the footprint of clinical research.
+
 1. Open the homepage. Introduce the purpose: explore stored clinical-trial emissions and trace their sources. Point out the database statistics, total tonnes and the category/year charts.
 2. Search `Oncology` using the Go button. Explain that Flask sends parameterized queries to MySQL, joins the six-table model, and renders the results.
 3. Select Phase 2, Patient Travel, and a reporting year present in the data (for the generated oncology study, 2026 or 2027). Run the search and show that table, charts, totals and CSV all use those filters.

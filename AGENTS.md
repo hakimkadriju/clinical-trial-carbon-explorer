@@ -1,8 +1,10 @@
-# Clinical Trial Carbon Explorer
+# TrialGreenifier (Clinical Trial Carbon Explorer project)
 
 ## Project and user expectations
 
 Build the FHNW Flask interface for the existing six-table MySQL clinical-trial emissions database. Keep the user informed with concise progress updates and clearly explain any action that needs their approval. Implement authorized work through verification; record remaining work and blockers in `docs/ROADMAP.md`.
+
+The user selected **TrialGreenifier** as the website name. Use this spelling in visible branding. Keep the existing GitHub repository address unless the user requests a repository rename.
 
 ## Architecture
 

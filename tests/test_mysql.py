@@ -47,10 +47,12 @@ def test_original_export_additive_seed_and_flask_mysql():
             'MYSQL_PORT':options['port'],'MYSQL_USER':options['user'],'MYSQL_PASSWORD':options['password'],'MYSQL_DATABASE':name})
         client = app.test_client()
         assert client.get('/').status_code == 200
-        assert b'12 studies found' in client.get('/studies?q=MOCK').data
+        assert b'1 study found' in client.get('/studies?q=ONC-001').data
+        assert b'0 studies found' in client.get('/studies?q=Oncology').data
         assert b'1 study found' in client.get('/studies?q=ABC1&phase=1&year=2025&category=1').data
         assert client.get('/studies/1').status_code == 200
         assert client.get('/export.csv?year=2026').status_code == 200
+        assert client.get('/charts/studies/1.svg?year=2026').mimetype == 'image/svg+xml'
         assert b'0 studies found' in client.get('/studies?q=%25').data
         assert client.get('/health').json['backend']=='mysql'
     finally:

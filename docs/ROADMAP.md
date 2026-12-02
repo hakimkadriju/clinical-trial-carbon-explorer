@@ -12,7 +12,9 @@ This is the project index for **TrialGreenifier**, the FHNW database assignment.
 - [x] Build homepage title, purpose text, database entry statistics and portfolio totals.
 - [x] Implement search with a Go button and browse links.
 - [x] Implement phase, category and reporting-year filters, result tables and empty states.
-- [x] Include studies with no emissions in study-name/code searches.
+- [x] Search study codes only, including studies without emissions; display/export codes without the internal MOCK prefix.
+- [x] Add two example buttons that populate the study-code field without auto-submitting.
+- [x] Compare one study's emission categories across actual reporting years with grouped bars in shades of green; provide an exact-values table and apply the current filters.
 - [x] Add category and reporting-year bar charts aligned with the result filters.
 - [x] Add study details, phase timelines and emission/source-document traceability.
 - [x] Add related-research links to ClinicalTrials.gov without inventing registry matches.
@@ -20,12 +22,13 @@ This is the project index for **TrialGreenifier**, the FHNW database assignment.
 - [x] Provide Windows setup, MySQL connection instructions, optional Docker stack and a demonstration walkthrough.
 - [x] Save the implementation in the user's GitHub repository.
 - [x] Verify browser search, combined filters and source detail pages.
-- [x] Run automated route/data checks and real MySQL 8 integration in GitHub Actions (13 tests passed for the completed implementation).
+- [x] Run automated route/data checks and real MySQL 8 integration in GitHub Actions; cover code-only search, existing demo compatibility and grouped charts. The workflow checks Python 3.11 and 3.12.
 - [x] Add repository instructions for future coding-agent sessions (`AGENTS.md`).
 
 ## Remaining local setup — requires the user's laptop
 
-- [ ] Clone/download the repository on the laptop and install the Python requirements.
+- [x] Clone/download the repository on the laptop, install the Python requirements and launch the demo (user confirmed it works).
+- [ ] Update that local copy to the latest code and install the added Matplotlib dependency; see `docs/updating_windows.md`.
 - [ ] In MySQL Workbench, select `clinical_trial_emissions` and execute `sql/mock_data_mysql.sql`.
 - [ ] Run `sql/verify_data.sql`; expected totals for the original export plus generated data are 15 studies, 3 phases, 40 study phases, 5 categories, 31 source documents and 366 emission records.
 - [ ] Configure a SELECT-only local web account and ignored `.env` connection settings.
@@ -45,7 +48,7 @@ The cloud development session has no access to the MySQL instance on the user's 
 
 The [reference review](reference_review_canisonet.md) compares its code and live interface with TrialGreenifier. These are proposed enhancements, not completed work or additional assignment requirements:
 
-- [ ] Add clickable example searches based on available study records.
+- [x] Add clickable example-code buttons based on available study records.
 - [ ] Add an in-app Help page covering the data model, filters, units and fictional-data limitations.
 - [ ] Add sorting and pagination while keeping chart/CSV totals across all matching records.
 - [ ] Consider interactive charts with hover values and image export.

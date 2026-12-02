@@ -1,12 +1,24 @@
 # TrialGreenifier
 
-A Flask interface to the existing MySQL clinical-trial emissions database. Browse studies, search by name or code, combine phase/category/year filters, view bar charts, inspect source documents, and export matching emission records as CSV.
+A Flask interface to the existing MySQL clinical-trial emissions database. Browse studies, search by study code, combine phase/category/year filters, compare emission categories across reporting years, inspect source documents, and export matching emission records as CSV.
 
 **TrialGreenifier — explore the footprint of clinical research.** The website name is TrialGreenifier; the GitHub repository retains its original `clinical-trial-carbon-explorer` address.
 
 Project status and all implementation topics are tracked in [the roadmap](docs/ROADMAP.md). Repository guidance for coding-agent sessions is in [AGENTS.md](AGENTS.md); this file supplies instructions and does not install a background agent.
 
 **Do I need Flask to view it?** The machine running this application needs Python and the packages in `requirements.txt`, which include Flask. Install them together using the commands below. A visitor to a hosted version needs only a browser. This repository currently provides a locally runnable app, rather than a public hosted website.
+
+**Already running an earlier copy on Windows?** Follow [the update instructions](docs/updating_windows.md). Preserve `.venv`, `.env` and `instance`; install the updated requirements to add Matplotlib. The existing demo database remains compatible.
+
+## Study code search and yearly comparison
+
+The two example buttons populate the study-code field without submitting it. Press Go to search; indications such as `Oncology` are not searched. Displayed and exported study codes omit the legacy `MOCK-` prefix: for example, `MOCK-ONC-001` is shown and searched as `ONC-001`. Stored IDs and values are preserved, so existing SQLite/MySQL databases do not need to be rebuilt.
+
+When filters identify one study, the results include a grouped bar chart of emission categories by reporting year. The same chart appears in study details. Matplotlib renders it as SVG on the Flask server. Years use consistent dark-to-light green shades, the y-axis starts at zero, and all available reporting years are shown (some demo studies span four years). Expand the values table for exact numbers; a dash means no record was reported for that category/year, rather than a measured zero. Filters apply to chart totals and CSV consistently.
+
+## Local address and public domain
+
+`http://127.0.0.1:5000` points to the Flask process on your own computer. You may also use `http://localhost:5000`; the application still needs to be running. A public address containing TrialGreenifier requires a Python-capable hosting service, a hosted database and either a provider subdomain or a registered custom domain with DNS/HTTPS configured. Domain availability has not been checked and no domain has been purchased or public deployment created. Hosting and domain registration are separate from naming the application or GitHub repository.
 
 ## Run immediately with the independent demo
 
@@ -69,9 +81,9 @@ With Docker Desktop installed, run `docker compose up --build`. Open http://127.
 | Flask | `app.py`, server-rendered Jinja templates |
 | Homepage title and purpose | `/`, introductory text and About section |
 | Database entry statistics | Counts of all six tables and portfolio emissions |
-| Search field with Go / browse links | Homepage search and `/studies` |
+| Search field with Go / browse links | Study-code search, two example buttons and `/studies` |
 | Results table | `/studies`, filtered SQL aggregates |
-| Result graphics | Category and reporting-year bar charts using native HTML meters; no external scripts needed |
+| Result graphics | Category/year summary bars and Matplotlib SVG category-by-year comparison for an individual study |
 | External database links | ClinicalTrials.gov search from results and study details |
 | GitHub | Source, setup documentation and automated checks in this repository |
 
@@ -79,7 +91,7 @@ The original schema has no registry accession or source URL. External links are 
 
 ## Data interpretation
 
-- All generated studies, amounts and source-document names are fictional. `MOCK` prefixes identify the generated records. Data is deterministic (`seed.py` uses a fixed random seed); it is not a scientific benchmark or real trial estimate.
+- All generated studies, amounts and source-document names are fictional. `MOCK` prefixes identify the generated records internally; the interface and CSV show study codes without that prefix. The teaching-data notice remains visible. Data is deterministic (`seed.py` uses a fixed random seed); it is not a scientific benchmark or real trial estimate.
 - The original `co2_kg` field is interpreted for this exercise as kg CO₂e. It has no stored impact method, emission-factor metadata or system boundary. No emissions are calculated from activity data.
 - A source document supplies the reporting year and emission category. Study-phase dates supply the trial timeline. The generated reporting years fall within their associated phase dates.
 - Category/year filters select emission records. Study names/codes identify the associated studies; all filters intersect. Charts, displayed totals and CSV exports share those filters. Detail pages deliberately show the entire study.
@@ -98,6 +110,7 @@ Local tests cover expected sums and filters, zero results, source traceability, 
 | Path | Purpose |
 |---|---|
 | `app.py`, `db.py` | Flask routes and parameterized SQL |
+| `charts.py` | Grouped Matplotlib SVG bar charts and chart-value matrix |
 | `seed.py` | Dataset and reproducible MySQL-script generator |
 | `templates/`, `static/` | Responsive interface, charts and styling |
 | `sql/mock_data_mysql.sql` | Additive import for the existing schema |

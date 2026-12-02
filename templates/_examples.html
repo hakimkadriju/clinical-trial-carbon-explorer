@@ -1,0 +1,1 @@
+{% if example_codes %}<div class="example-searches"><span>Try a study code:</span>{% for code in example_codes %}<button type="button" class="example-button" data-example-code="{{ code }}" data-search-target="{{ search_target }}">{{ code }}</button>{% endfor %}<span class="sr-only example-status" aria-live="polite"></span></div>{% endif %}

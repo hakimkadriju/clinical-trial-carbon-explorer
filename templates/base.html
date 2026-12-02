@@ -5,13 +5,14 @@
   <meta name="description" content="Explore clinical trial carbon emissions by study, phase, category and reporting year.">
   <title>{% block title %}TrialGreenifier · Clinical trial emissions{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <script defer src="{{ url_for('static',filename='app.js') }}"></script>
 </head>
 <body>
   <header class="header"><a class="brand" href="{{ url_for('home') }}"><span class="brand-icon" aria-hidden="true">T</span><span>Clinical trial emissions<br><strong>TrialGreenifier</strong></span></a>
     <nav aria-label="Main navigation"><a href="{{ url_for('home') }}" {% if request.endpoint=='home' %}aria-current="page"{% endif %}>Overview</a><a href="{{ url_for('studies') }}" {% if request.endpoint in ['studies','detail'] %}aria-current="page"{% endif %}>Explore studies</a><a href="{{ url_for('home') }}#about">About</a></nav>
     <span class="backend">{{ 'SQLite demo' if backend=='sqlite' else 'MySQL connected' }}</span>
   </header>
-  <div class="notice">Teaching prototype · Generated records marked <strong>MOCK</strong> are fictional. Emissions are illustrative, with no verified factors or real trial association.</div>
+  <div class="notice">Teaching prototype · Generated studies and emissions are illustrative, with no verified factors or real trial association.</div>
   <main id="main">{% block content %}{% endblock %}</main>
   <footer><span>TrialGreenifier</span><span>FHNW · Database application · {{ 'Independent demo database' if backend=='sqlite' else 'MySQL database' }}</span></footer>
 </body>

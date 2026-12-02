@@ -33,18 +33,18 @@ def test_overview_and_browse_include_empty_studies(client):
     page = client.get('/studies')
     assert b'3 studies found' in page.data
     assert b'No records' in page.data
-    page = client.get('/studies?q=No+records')
+    page = client.get('/studies?q=EMPTY')
     assert b'1 study found' in page.data
     assert b'0.0 t CO' in page.data
 
 
 def test_combined_filters_and_chart_totals(client):
-    page = client.get('/studies?q=Oncology&phase=1&category=1&year=2025')
+    page = client.get('/studies?q=ONC-1&phase=1&category=1&year=2025')
     assert page.status_code == 200
     assert b'1 study found' in page.data
     assert b'1.0 t CO' in page.data
     assert b'Cardiology' not in page.data
-    rows = list(csv.DictReader(io.StringIO(client.get('/export.csv?q=Oncology&phase=1&category=1&year=2025').text)))
+    rows = list(csv.DictReader(io.StringIO(client.get('/export.csv?q=ONC-1&phase=1&category=1&year=2025').text)))
     assert len(rows) == 1
     assert float(rows[0]['co2_kg']) == 1000
     assert rows[0]['study_code'] == 'ONC-1'
@@ -112,4 +112,70 @@ def test_csv_formula_protection(tmp_path):
         db.execute("UPDATE study SET study_name='=HYPERLINK(1)' WHERE study_id=1")
     app = create_app({'TESTING':True,'DB_BACKEND':'sqlite','SQLITE_PATH':str(path)})
     rows = list(csv.DictReader(io.StringIO(app.test_client().get('/export.csv').text)))
-    assert [r for r in rows if r['study_code']=='MOCK-ONC-001'][0]['study_name'].startswith("'=")
+    assert [r for r in rows if r['study_code']=='ONC-001'][0]['study_name'].startswith("'=")
+
+
+def test_search_uses_codes_only_and_buttons_use_available_codes(client):
+    assert b'0 studies found' in client.get('/studies?q=Oncology').data
+    assert b'1 study found' in client.get('/studies?q=ONC-1').data
+    assert len(list(csv.DictReader(io.StringIO(client.get('/export.csv?q=Oncology').text)))) == 0
+    for url in ['/', '/studies']:
+        page = client.get(url).text
+        assert page.count('data-example-code=') == 2
+        assert 'data-example-code="ONC-1"' in page
+        assert 'data-example-code="CAR-2"' in page
+
+
+def test_legacy_mock_codes_are_clean_in_search_display_and_export(tmp_path):
+    path = tmp_path/'legacy.db'
+    init_sqlite(path)
+    app = create_app({'TESTING':True,'DB_BACKEND':'sqlite','SQLITE_PATH':str(path)})
+    client = app.test_client()
+    page = client.get('/studies?q=ONC-001')
+    assert b'1 study found' in page.data
+    assert b'MOCK-ONC-001' not in page.data
+    assert b'MOCK-ONC-001' not in client.get('/studies/1').data
+    assert b'MOCK-' not in client.get('/').data
+    rows = list(csv.DictReader(io.StringIO(client.get('/export.csv?q=ONC-001').text)))
+    assert len(rows) == 30
+    assert {row['study_code'] for row in rows} == {'ONC-001'}
+    with sqlite3.connect(path) as db:
+        # The web application must not rewrite the user's stored data.
+        assert db.execute('SELECT study_code FROM study WHERE study_id=1').fetchone()[0] == 'MOCK-ONC-001'
+
+
+def test_grouped_chart_values_missing_records_and_stable_year_colors(client):
+    from charts import comparison_data
+    data = comparison_data([
+        {'category':'Transport', 'year':2025, 'kg':1000},
+        {'category':'Drug Manufacturing', 'year':2026, 'kg':2000},
+    ], [2025,2026])
+    assert data['categories'] == [
+        {'name':'Drug Manufacturing', 'values':[None,2000]},
+        {'name':'Transport', 'values':[1000,None]},
+    ]
+    narrowed = comparison_data([{'category':'Drug Manufacturing','year':2026,'kg':2000}], [2025,2026])
+    assert narrowed['years'][0]['color'] == data['years'][1]['color']
+    page = client.get('/studies?q=ONC-1').text
+    assert 'categories across years' in page
+    assert '1.000' in page and '2.000' in page
+    assert 'View chart values' in page
+    assert 'comparison-chart' not in client.get('/studies').text
+
+
+def test_chart_svg_and_filters(client):
+    from xml.etree import ElementTree
+    svg = client.get('/charts/studies/1.svg')
+    assert svg.status_code == 200
+    assert svg.mimetype == 'image/svg+xml'
+    root = ElementTree.fromstring(svg.data)
+    text = ' '.join(root.itertext())
+    assert '2025' in text and '2026' in text
+    assert 'Drug' in text and 'Transport' in text
+    narrowed = client.get('/charts/studies/1.svg?year=2025&category=1')
+    root = ElementTree.fromstring(narrowed.data)
+    text = ' '.join(root.itertext())
+    assert '2025' in text and '2026' not in text and 'Drug' not in text
+    assert b'No emission records' in client.get('/charts/studies/1.svg?year=2020').data
+    assert client.get('/charts/studies/999.svg').status_code == 404
+    assert client.get('/charts/studies/1.svg?year=bad').status_code == 400

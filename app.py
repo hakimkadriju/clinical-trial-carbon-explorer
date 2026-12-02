@@ -12,9 +12,11 @@ from dotenv import load_dotenv
 from flask import Flask, Response, abort, render_template, request
 
 from db import close_db, query
+from charts import comparison_data, render_comparison
 from seed import init_sqlite
 
 ROOT = Path(__file__).resolve().parent
+DISPLAY_CODE_SQL = "CASE WHEN SUBSTR(s.study_code,1,5)='MOCK-' THEN SUBSTR(s.study_code,6) ELSE s.study_code END"
 JOINS = '''FROM emission_record er
 JOIN study_phase sp ON sp.study_phase_id=er.study_phase_id
 JOIN study s ON s.study_id=sp.study_id
@@ -43,6 +45,7 @@ def create_app(test_config=None):
     app.jinja_env.filters['number'] = lambda n: f'{float(n or 0):,.0f}'
     app.jinja_env.filters['tonnes'] = lambda n: f'{float(n or 0)/1000:,.1f}'
     app.jinja_env.filters['registry_url'] = lambda name: 'https://clinicaltrials.gov/search?' + urlencode({'term': name})
+    app.jinja_env.filters['study_code'] = lambda code: code.removeprefix('MOCK-')
 
     @app.context_processor
     def context():
@@ -68,8 +71,8 @@ def create_app(test_config=None):
         if values['q']:
             # Treat wildcard characters literally using a portable ESCAPE clause.
             term = '%' + values['q'].replace('!', '!!').replace('%', '!%').replace('_', '!_') + '%'
-            clauses.append("(s.study_code LIKE ? ESCAPE '!' OR s.study_name LIKE ? ESCAPE '!')")
-            params.extend([term, term])
+            clauses.append(f"({DISPLAY_CODE_SQL} LIKE ? ESCAPE '!')")
+            params.append(term)
         for key, column in [('phase', 'p.phase_id'), ('category', 'ec.category_id'), ('year', 'sd.reporting_year')]:
             if values[key] != '':
                 clauses.append(f'{column}=?')
@@ -83,6 +86,16 @@ def create_app(test_config=None):
         years = query('SELECT sd.reporting_year AS label, SUM(er.co2_kg) AS kg ' + JOINS + where + ' GROUP BY sd.reporting_year ORDER BY sd.reporting_year', params)
         return totals, categories, years
 
+    def example_codes():
+        rows = query('SELECT study_code FROM study ORDER BY study_id LIMIT 2')
+        return [row['study_code'].removeprefix('MOCK-') for row in rows]
+
+    def grouped_categories(values, study_id):
+        where, params = where_for(values, study_id)
+        rows = query('SELECT ec.category_name AS category,sd.reporting_year AS year,SUM(er.co2_kg) AS kg ' + JOINS + where + ' GROUP BY ec.category_id,ec.category_name,sd.reporting_year ORDER BY ec.category_name,sd.reporting_year', params)
+        available_years = [row['reporting_year'] for row in query('SELECT DISTINCT reporting_year FROM source_document ORDER BY reporting_year')]
+        return comparison_data(rows, available_years)
+
     @app.get('/')
     def home():
         counts = {}
@@ -93,13 +106,13 @@ def create_app(test_config=None):
             FROM study s LEFT JOIN study_phase sp ON sp.study_id=s.study_id
             LEFT JOIN emission_record er ON er.study_phase_id=sp.study_phase_id
             GROUP BY s.study_id,s.study_code,s.study_name ORDER BY kg DESC LIMIT 5''')
-        return render_template('home.html', counts=counts, totals=totals, categories=categories, years=years, studies=studies)
+        return render_template('home.html', counts=counts, totals=totals, categories=categories, years=years, studies=studies, example_codes=example_codes())
 
     @app.get('/studies')
     def studies():
         values = filters()
         where, params = where_for(values)
-        # Start from study so name searches also find studies with no emissions.
+        # Start from study so code searches also find studies with no emissions.
         rows = query('''SELECT s.study_id,s.study_code,s.study_name,COUNT(DISTINCT sp.phase_id) AS phases,COUNT(er.emission_id) AS records,COALESCE(SUM(er.co2_kg),0) AS kg
             FROM study s LEFT JOIN study_phase sp ON sp.study_id=s.study_id
             LEFT JOIN phase p ON p.phase_id=sp.phase_id
@@ -108,7 +121,9 @@ def create_app(test_config=None):
             LEFT JOIN emission_category ec ON ec.category_id=sd.category_id
             ''' + where + ' GROUP BY s.study_id,s.study_code,s.study_name ORDER BY kg DESC', params)
         totals, categories, years = aggregates(values)
+        comparison = grouped_categories(values, rows[0]['study_id']) if len(rows)==1 else None
         return render_template('studies.html', values=values, rows=rows, totals=totals, categories=categories, years=years,
+            comparison=comparison, comparison_study=rows[0] if len(rows)==1 else None, example_codes=example_codes(),
             phases=query('SELECT * FROM phase ORDER BY phase_id'),
             category_options=query('SELECT * FROM emission_category ORDER BY category_name'),
             year_options=query('SELECT DISTINCT reporting_year FROM source_document ORDER BY reporting_year'),
@@ -124,7 +139,17 @@ def create_app(test_config=None):
         where, params = where_for(values, study_id)
         records = query('SELECT er.emission_id,p.phase_name,ec.category_name,sd.document_name,sd.reporting_year,er.co2_kg ' + JOINS + where + ' ORDER BY sd.reporting_year,p.phase_id,ec.category_name', params)
         phases = query('SELECT p.phase_name,sp.start_year,sp.end_year FROM study_phase sp JOIN phase p ON p.phase_id=sp.phase_id WHERE sp.study_id=? ORDER BY p.phase_id,sp.start_year', (study_id,))
-        return render_template('detail.html', study=found[0], records=records, phases=phases, totals=totals, categories=categories, years=years)
+        return render_template('detail.html', study=found[0], records=records, phases=phases, totals=totals, categories=categories, years=years,
+            comparison=grouped_categories(values, study_id), comparison_study=found[0], export_query='')
+
+    @app.get('/charts/studies/<int:study_id>.svg')
+    def study_chart(study_id):
+        found = query('SELECT study_code FROM study WHERE study_id=?', (study_id,))
+        if not found:
+            abort(404)
+        data = grouped_categories(filters(), study_id)
+        svg = render_comparison(data, found[0]['study_code'].removeprefix('MOCK-'))
+        return Response(svg, mimetype='image/svg+xml', headers={'Cache-Control':'no-store'})
 
     @app.get('/export.csv')
     def export():
@@ -135,6 +160,7 @@ def create_app(test_config=None):
         columns = ['study_code','study_name','phase_name','category_name','document_name','reporting_year','co2_kg']
         writer.writerow(columns)
         for row in rows:
+            row['study_code'] = row['study_code'].removeprefix('MOCK-')
             # Protect spreadsheet users from formula injection in database text.
             writer.writerow([("'"+v if isinstance(v,str) and v.lstrip().startswith(('=','+','-','@')) else v) for v in (row[c] for c in columns)])
         return Response(output.getvalue(), mimetype='text/csv', headers={'Content-Disposition':'attachment; filename=clinical_trial_emissions.csv'})

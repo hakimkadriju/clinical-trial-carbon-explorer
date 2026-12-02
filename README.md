@@ -1,2 +1,105 @@
-# clinical-trial-carbon-explorer
-Flask web application for exploring clinical trial CO₂ emissions
+# Clinical Trial Carbon Explorer
+
+A Flask interface to the existing MySQL clinical-trial emissions database. Browse studies, search by name or code, combine phase/category/year filters, view bar charts, inspect source documents, and export matching emission records as CSV.
+
+## Run immediately with the independent demo
+
+Python 3.12 recommended. No MySQL credentials are needed for this first preview.
+
+```powershell
+git clone https://github.com/hakimkadriju/clinical-trial-carbon-explorer.git
+cd clinical-trial-carbon-explorer
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m flask --app app init-demo
+.\.venv\Scripts\python.exe -m flask --app app run
+```
+
+Open **http://127.0.0.1:5000**. These Windows commands do not require activating PowerShell scripts. On macOS/Linux, use `python3 -m venv .venv` and `.venv/bin/python` in place of the Windows Python commands.
+
+Without `.env`, the app defaults to a separate SQLite demonstration database in `instance/demo.db`. This is a convenience preview; use MySQL for the assignment. `init-demo` refuses to overwrite an existing demo or operate in MySQL mode. If a `.env` already selects MySQL, temporarily set `DB_BACKEND=sqlite` in the shell to create/run the demo.
+
+## Use your existing MySQL database (assignment)
+
+1. In MySQL Workbench, connect to the server holding `clinical_trial_emissions`.
+2. Open `sql/mock_data_mysql.sql`. Select your existing database as the default schema, or execute `USE clinical_trial_emissions;` in that SQL tab before running it.
+3. Run the script **once, serially**. It appends fictional `MOCK-…` studies and source documents. It preserves existing data and resolves foreign keys by names/codes, rather than assuming your IDs. Rerunning the complete script does not add duplicate generated records. If Workbench reports an error, stop and roll back the transaction before retrying.
+4. Create a local web login using an administrative SQL connection (replace the example password):
+
+```sql
+CREATE USER IF NOT EXISTS 'carbon_reader'@'127.0.0.1'
+  IDENTIFIED BY 'choose-a-local-password';
+GRANT SELECT ON clinical_trial_emissions.* TO 'carbon_reader'@'127.0.0.1';
+```
+
+If the account already exists, retain its current password or change it explicitly using `ALTER USER`. MySQL accounts are host-specific: if your server reports `carbon_reader@localhost`, create/grant that local account instead. The website only needs `SELECT`; the importer runs separately under your administrative connection. Your previous ETL roles need not be exported to run this interface.
+
+5. Copy `.env.example` to `.env`. Set the connection host, port, database, username, and actual password. Keep `DB_BACKEND=mysql`.
+6. Run `.\.venv\Scripts\python.exe -m flask --app app run` and open http://127.0.0.1:5000. The header will read **MySQL connected**. `/health` checks the database connection.
+
+For a fresh sandbox instead, run `sql/schema_mysql.sql` first, then the mock-data script in that new schema. Set `MYSQL_DATABASE=clinical_trial_explorer_demo` in `.env`. The schema script never drops an existing table, but it should be used only in the new sandbox.
+
+### Expected row counts
+
+| Table | Original export | Generated dataset alone | Existing export + generated data |
+|---|---:|---:|---:|
+| study | 3 | 12 | 15 |
+| phase | 3 | 3 | 3 |
+| study_phase | 4 | 36 | 40 |
+| emission_category | 5 | 5 | 5 |
+| source_document | 6 | 25 | 31 |
+| emission_record | 6 | 360 | 366 |
+
+The generated phases/categories reuse the original names. Counts assume the existing database matches the supplied export and has no additional rows. Use `sql/verify_data.sql` to check.
+
+## Alternative: isolated local MySQL stack
+
+With Docker Desktop installed, run `docker compose up --build`. Open http://127.0.0.1:5000. This starts Flask plus MySQL 8 with its own volume and generated dataset. It does not connect to your laptop's existing MySQL. Default credentials in `compose.yaml` are for local teaching use and may be overridden with `DOCKER_MYSQL_ROOT_PASSWORD` and `DOCKER_MYSQL_APP_PASSWORD`. MySQL initialization scripts run only when the volume is first created. `docker compose down` stops the stack and preserves its data.
+
+## Assignment coverage
+
+| Requirement | Implementation |
+|---|---|
+| Flask | `app.py`, server-rendered Jinja templates |
+| Homepage title and purpose | `/`, introductory text and About section |
+| Database entry statistics | Counts of all six tables and portfolio emissions |
+| Search field with Go / browse links | Homepage search and `/studies` |
+| Results table | `/studies`, filtered SQL aggregates |
+| Result graphics | Category and reporting-year bar charts using native HTML meters; no external scripts needed |
+| External database links | ClinicalTrials.gov search from results and study details |
+| GitHub | Source, setup documentation and automated checks in this repository |
+
+The original schema has no registry accession or source URL. External links are therefore explicitly labelled **searches for related research**, rather than invented direct trial matches. If your instructor expects a link to the exact original record, add a real registry accession/URL field and populate verified records first.
+
+## Data interpretation
+
+- All generated studies, amounts and source-document names are fictional. `MOCK` prefixes identify the generated records. Data is deterministic (`seed.py` uses a fixed random seed); it is not a scientific benchmark or real trial estimate.
+- The original `co2_kg` field is interpreted for this exercise as kg CO₂e. It has no stored impact method, emission-factor metadata or system boundary. No emissions are calculated from activity data.
+- A source document supplies the reporting year and emission category. Study-phase dates supply the trial timeline. The generated reporting years fall within their associated phase dates.
+- Category/year filters select emission records. Study names/codes identify the associated studies; all filters intersect. Charts, displayed totals and CSV exports share those filters. Detail pages deliberately show the entire study.
+- The original `FLOAT` column is preserved. It can introduce small rounding differences; a future migration to `DECIMAL` would improve precision. Totals are summed in kg and displayed in tonnes.
+- Existing source documents are database labels; actual PDFs are not part of the export.
+
+## Tests and project layout
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Local tests cover expected sums and filters, zero results, source traceability, special-character search, HTML escaping, CSV totals/formula protection, missing databases, and generated-data integrity. `tests/test_mysql.py` runs only when `TEST_MYSQL_HOST` is set and uses a unique temporary database. It requires a test account able to create/drop that database. GitHub Actions provides MySQL 8 and runs this integration test, including original-export import and repeat-seed verification.
+
+| Path | Purpose |
+|---|---|
+| `app.py`, `db.py` | Flask routes and parameterized SQL |
+| `seed.py` | Dataset and reproducible MySQL-script generator |
+| `templates/`, `static/` | Responsive interface, charts and styling |
+| `sql/mock_data_mysql.sql` | Additive import for the existing schema |
+| `sql/schema_mysql.sql` | Optional new MySQL sandbox |
+| `sql/original_export.sql` | Unchanged supplied export, retained for reference and tests |
+| `docs/export_review.md` | Export inspection and limitations |
+| `docs/demo_walkthrough.md` | Suggested presentation sequence |
+
+**Do not rerun `sql/original_export.sql` against your populated database.** It contains `DROP TABLE` statements and recreates the original tables. It is retained as an archive and integration-test input.
+
+The Flask development server is intended for local demonstration. No public production deployment is configured. The optional `package.json` is only a managed-preview launcher after a POSIX `.venv` is installed; Node is not needed to run the application.

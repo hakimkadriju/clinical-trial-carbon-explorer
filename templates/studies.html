@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Explore studies · Carbon Explorer{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">EXPLORE THE DATABASE</p><h1>Find the footprint.</h1><p>Search studies and narrow the emissions by phase, category, or reporting year.</p></section>
+<form class="filters panel" action="{{ url_for('studies') }}" method="get">
+<div class="search-filter"><label for="q">Study code or name</label><input id="q" name="q" value="{{ values.q }}" maxlength="100" placeholder="e.g. Oncology"></div>
+<div><label for="phase">Trial phase</label><select id="phase" name="phase"><option value="">All phases</option>{% for p in phases %}<option value="{{ p.phase_id }}" {% if values.phase==p.phase_id %}selected{% endif %}>{{ p.phase_name }}</option>{% endfor %}</select></div>
+<div><label for="category">Emission category</label><select id="category" name="category"><option value="">All categories</option>{% for c in category_options %}<option value="{{ c.category_id }}" {% if values.category==c.category_id %}selected{% endif %}>{{ c.category_name }}</option>{% endfor %}</select></div>
+<div><label for="year">Reporting year</label><select id="year" name="year"><option value="">All years</option>{% for y in year_options %}<option value="{{ y.reporting_year }}" {% if values.year==y.reporting_year %}selected{% endif %}>{{ y.reporting_year }}</option>{% endfor %}</select></div><button type="submit">Go</button><a href="{{ url_for('studies') }}">Reset</a></form>
+<div class="result-summary"><h2>{{ rows|length }} {{ 'study' if rows|length==1 else 'studies' }} found</h2><span>{{ totals.records|number }} matching records · <strong>{{ totals.kg|tonnes }} t CO₂e</strong></span></div>
+<p class="muted">Charts and totals below reflect your filters. Study detail links show the complete study.</p>
+{% include '_charts.html' %}
+<section class="panel"><div class="panel-heading"><h2>Search results</h2><a class="button secondary" href="{{ url_for('export') }}{% if export_query %}?{{ export_query }}{% endif %}">Export matching records</a></div>
+<div class="table-wrap"><table><thead><tr><th>Study</th><th>Code</th><th>Phases</th><th>Records</th><th>t CO₂e</th><th>External research</th></tr></thead><tbody>{% for s in rows %}<tr><td><a href="{{ url_for('detail',study_id=s.study_id) }}">{{ s.study_name or s.study_code }}</a></td><td class="code">{{ s.study_code }}</td><td>{{ s.phases }}</td><td>{{ s.records }}</td><td class="numeric">{{ s.kg|tonnes }}</td><td><a href="{{ (s.study_name or s.study_code)|registry_url }}" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov search</a></td></tr>{% else %}<tr><td colspan="6"><div class="empty"><h3>No matching studies</h3><p>Try a broader term or clear a filter.</p><a href="{{ url_for('studies') }}">Show all studies</a></div></td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

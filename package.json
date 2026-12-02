@@ -1,0 +1,7 @@
+{
+  "name": "clinical-trial-carbon-explorer-preview",
+  "private": true,
+  "scripts": {
+    "dev": ".venv/bin/python preview.py"
+  }
+}

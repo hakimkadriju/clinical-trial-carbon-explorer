@@ -1,0 +1,10 @@
+<section class="charts" aria-label="Emissions statistics">
+  <article class="panel"><div class="panel-heading"><div><p class="eyebrow">EMISSION HOTSPOTS</p><h2>By category</h2></div><span class="unit">t CO₂e</span></div>
+    {% set peak=categories|map(attribute='kg')|max if categories else 0 %}
+    {% for item in categories %}<div class="bar-row"><div class="bar-label"><span>{{ item.label }}</span><strong>{{ item.kg|tonnes }}</strong></div><meter min="0" max="{{ peak or 1 }}" value="{{ item.kg }}">{{ item.kg|tonnes }} t CO₂e</meter></div>{% else %}<p class="muted">No emissions match this selection.</p>{% endfor %}
+  </article>
+  <article class="panel"><div class="panel-heading"><div><p class="eyebrow">REPORTING PERIOD</p><h2>By year</h2></div><span class="unit">t CO₂e</span></div>
+    {% set peak=years|map(attribute='kg')|max if years else 0 %}
+    {% for item in years %}<div class="bar-row year"><div class="bar-label"><span>{{ item.label }}</span><strong>{{ item.kg|tonnes }}</strong></div><meter min="0" max="{{ peak or 1 }}" value="{{ item.kg }}">{{ item.kg|tonnes }} t CO₂e</meter></div>{% else %}<p class="muted">No reporting years match this selection.</p>{% endfor %}
+  </article>
+</section>

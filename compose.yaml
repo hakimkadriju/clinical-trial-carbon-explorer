@@ -1,0 +1,32 @@
+# Isolated LOCAL teaching stack. Uses its own volume, not your existing MySQL.
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DOCKER_MYSQL_ROOT_PASSWORD:-local-root-change-me}
+      MYSQL_DATABASE: clinical_trial_explorer_demo
+      MYSQL_USER: carbon_app
+      MYSQL_PASSWORD: ${DOCKER_MYSQL_APP_PASSWORD:-local-app-change-me}
+    volumes:
+      - carbon_mysql:/var/lib/mysql
+      - ./sql/schema_mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/mock_data_mysql.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h 127.0.0.1 -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  web:
+    build: .
+    environment:
+      DB_BACKEND: mysql
+      MYSQL_HOST: db
+      MYSQL_DATABASE: clinical_trial_explorer_demo
+      MYSQL_USER: carbon_app
+      MYSQL_PASSWORD: ${DOCKER_MYSQL_APP_PASSWORD:-local-app-change-me}
+    ports: ['127.0.0.1:5000:5000']
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  carbon_mysql:

@@ -33,6 +33,9 @@ def test_overview_and_browse_include_empty_studies(client):
     page = client.get('/studies')
     assert b'3 studies found' in page.data
     assert b'No records' in page.data
+    page = client.get('/studies?q=No+records')
+    assert b'1 study found' in page.data
+    assert b'0.0 t CO' in page.data
 
 
 def test_combined_filters_and_chart_totals(client):

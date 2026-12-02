@@ -99,15 +99,14 @@ def create_app(test_config=None):
     def studies():
         values = filters()
         where, params = where_for(values)
-        active = any(values.values())
-        if active:
-            rows = query('SELECT s.study_id,s.study_code,s.study_name,COUNT(DISTINCT sp.phase_id) AS phases,COUNT(*) AS records,SUM(er.co2_kg) AS kg ' + JOINS + where + ' GROUP BY s.study_id,s.study_code,s.study_name ORDER BY kg DESC', params)
-        else:
-            # Browse also includes studies without emissions.
-            rows = query('''SELECT s.study_id,s.study_code,s.study_name,COUNT(DISTINCT sp.phase_id) AS phases,COUNT(er.emission_id) AS records,COALESCE(SUM(er.co2_kg),0) AS kg
-                FROM study s LEFT JOIN study_phase sp ON sp.study_id=s.study_id
-                LEFT JOIN emission_record er ON er.study_phase_id=sp.study_phase_id
-                GROUP BY s.study_id,s.study_code,s.study_name ORDER BY kg DESC''')
+        # Start from study so name searches also find studies with no emissions.
+        rows = query('''SELECT s.study_id,s.study_code,s.study_name,COUNT(DISTINCT sp.phase_id) AS phases,COUNT(er.emission_id) AS records,COALESCE(SUM(er.co2_kg),0) AS kg
+            FROM study s LEFT JOIN study_phase sp ON sp.study_id=s.study_id
+            LEFT JOIN phase p ON p.phase_id=sp.phase_id
+            LEFT JOIN emission_record er ON er.study_phase_id=sp.study_phase_id
+            LEFT JOIN source_document sd ON sd.source_id=er.source_id
+            LEFT JOIN emission_category ec ON ec.category_id=sd.category_id
+            ''' + where + ' GROUP BY s.study_id,s.study_code,s.study_name ORDER BY kg DESC', params)
         totals, categories, years = aggregates(values)
         return render_template('studies.html', values=values, rows=rows, totals=totals, categories=categories, years=years,
             phases=query('SELECT * FROM phase ORDER BY phase_id'),

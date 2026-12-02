@@ -81,14 +81,20 @@ def test_teacher_snapshot_import_recreates_every_row():
                     reader = csv.reader(file)
                     next(reader)
                     expected = list(reader)
-                cursor.execute(f'SELECT * FROM {table} ORDER BY 1')
+                if table=='emission_record':
+                    # MySQL's plain FLOAT text output can shorten to six significant
+                    # digits. CAST inside SQL verifies actual stored decimal precision.
+                    cursor.execute('SELECT emission_id,study_phase_id,source_id,CAST(co2_kg AS DECIMAL(15,2)) FROM emission_record ORDER BY emission_id')
+                else:
+                    cursor.execute(f'SELECT * FROM {table} ORDER BY 1')
                 actual = cursor.fetchall()
                 assert len(actual) == len(expected)
                 for found,wanted in zip(actual,expected):
                     if table=='emission_record':
                         assert list(map(str,found[:3])) == wanted[:3]
                         # Original schema stores FLOAT; compare the supplied 0.01 kg precision.
-                        assert round(found[3],2) == float(wanted[3])
+                        from decimal import Decimal
+                        assert found[3] == Decimal(wanted[3])
                     else:
                         assert list(map(str,found)) == wanted
         app = create_app({'TESTING':True,'DB_BACKEND':'mysql','MYSQL_HOST':options['host'],

@@ -1,0 +1,4 @@
+# Keep exported snapshot hashes stable on Windows, macOS and Linux.
+/data/demo_snapshot/*.csv text eol=lf
+/sql/TrialGreenifier_demo_dump.sql text eol=lf
+/submission/*.zip -text

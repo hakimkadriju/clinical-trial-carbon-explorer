@@ -81,12 +81,12 @@ def write_export(database, output, csv_directory):
     output, csv_directory = Path(output), Path(csv_directory)
     output.parent.mkdir(parents=True,exist_ok=True)
     csv_directory.mkdir(parents=True,exist_ok=True)
-    output.write_text(build_dump(data),encoding='utf-8')
+    output.write_text(build_dump(data),encoding='utf-8',newline='\n')
     hashes = {}
     for table, contents in data.items():
         path = csv_directory/f'{table}.csv'
         with path.open('w',encoding='utf-8',newline='') as file:
-            writer = csv.writer(file)
+            writer = csv.writer(file,lineterminator='\n')
             writer.writerow(contents['columns'])
             writer.writerows(contents['rows'])
         hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()

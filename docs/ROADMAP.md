@@ -41,6 +41,18 @@ The cloud development session has no access to the MySQL instance on the user's 
 
 ## Optional future topics — outside the current assignment implementation
 
+### Ideas from the CanIsoNet reference review
+
+The [reference review](reference_review_canisonet.md) compares its code and live interface with TrialGreenifier. These are proposed enhancements, not completed work or additional assignment requirements:
+
+- [ ] Add clickable example searches based on available study records.
+- [ ] Add an in-app Help page covering the data model, filters, units and fictional-data limitations.
+- [ ] Add sorting and pagination while keeping chart/CSV totals across all matching records.
+- [ ] Consider interactive charts with hover values and image export.
+- [ ] Consider source-document metadata pages; actual source-file links require verified URLs/files.
+
+### Longer-term topics
+
 | Topic | Purpose / prerequisite |
 |---|---|
 | Exact registry links | Add verified registry accessions/URLs; fictional studies cannot be assigned real identifiers. Confirm whether the instructor requires exact original-record links. |

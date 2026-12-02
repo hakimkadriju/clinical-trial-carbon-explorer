@@ -55,7 +55,7 @@ GRANT SELECT ON clinical_trial_emissions.* TO 'carbon_reader'@'127.0.0.1';
 If the account already exists, retain its current password or change it explicitly using `ALTER USER`. MySQL accounts are host-specific: if your server reports `carbon_reader@localhost`, create/grant that local account instead. The website only needs `SELECT`; the importer runs separately under your administrative connection. Your previous ETL roles need not be exported to run this interface.
 
 5. Copy `.env.example` to `.env`. Set the connection host, port, database, username, and actual password. Keep `DB_BACKEND=mysql`.
-6. Run `.\.venv\Scripts\python.exe -m flask --app app run` and open http://127.0.0.1:5000. The header will read **MySQL connected**. `/health` checks the database connection.
+6. Run `.\.venv\Scripts\python.exe -m flask --app app run` and open http://127.0.0.1:5000. Open `/health` to check the connection; it should return `status: ok` and `backend: mysql`. Backend names are intentionally absent from the public interface.
 
 For a fresh sandbox instead, run `sql/schema_mysql.sql` first, then the mock-data script in that new schema. Set `MYSQL_DATABASE=clinical_trial_explorer_demo` in `.env`. The schema script never drops an existing table, but it should be used only in the new sandbox.
 
@@ -81,7 +81,7 @@ With Docker Desktop installed, run `docker compose up --build`. Open http://127.
 | Requirement | Implementation |
 |---|---|
 | Flask | `app.py`, server-rendered Jinja templates |
-| Homepage title and purpose | `/`, introductory text and About section |
+| Homepage title and purpose | `/`, introductory text and dedicated `/about` page with categories, yearly comparisons and contact details |
 | Database entry statistics | Counts of all six tables and portfolio emissions |
 | Search field with Go / browse links | Study-code search, two example buttons and `/studies` |
 | Results table | `/studies`, filtered SQL aggregates |
@@ -93,7 +93,7 @@ The original schema has no registry accession or source URL. External links are 
 
 ## Data interpretation
 
-- All generated studies, amounts and source-document names are fictional. `MOCK` prefixes identify the generated records internally; the interface and CSV show study codes without that prefix. The teaching-data notice remains visible. Data is deterministic (`seed.py` uses a fixed random seed); it is not a scientific benchmark or real trial estimate.
+- All generated studies, amounts and source-document names are fictional. `MOCK` prefixes identify the generated records internally; the interface and CSV show study codes without that prefix. A concise data note on `/about` explains the illustrative dataset. Public pages use product language without repeated exercise or backend labels. Data is deterministic (`seed.py` uses a fixed random seed); it is not a scientific benchmark or real trial estimate.
 - The original `co2_kg` field is interpreted for this exercise as kg CO₂e. It has no stored impact method, emission-factor metadata or system boundary. No emissions are calculated from activity data.
 - A source document supplies the reporting year and emission category. Study-phase dates supply the trial timeline. The generated reporting years fall within their associated phase dates.
 - Category/year filters select emission records. Study names/codes identify the associated studies; all filters intersect. Charts, displayed totals and CSV exports share those filters. Detail pages deliberately show the entire study.

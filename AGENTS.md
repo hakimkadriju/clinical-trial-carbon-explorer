@@ -21,6 +21,7 @@ The user selected **TrialGreenifier** as the website name. Use this spelling in 
 - Preserve the supplied schema and existing records unless a migration is explicitly in scope.
 - Never run `sql/original_export.sql` against a populated user database; it drops tables. Integration tests use a unique temporary database only.
 - Keep generated records clearly fictional and deterministic. Never invent registered trial IDs, external source URLs, scientific emission factors, or real-world validation.
+- The website uses professional, public-facing project language. Keep one concise mock-data explanation on `/about`; omit teaching/exercise banners, backend badges and repeated fictional-study labels from the interface. Preserve full data provenance in the teacher package and technical documentation. About includes Hakim Kadriju, Master in Environmental Technologies, and hakim.kadriju@students.fhnw.ch.
 - Keep SQL values parameterized, escape rendered database text, and retain CSV formula protection.
 - Search study codes only, including studies without emissions. Display/export codes without a legacy `MOCK-` prefix while preserving stored IDs/data. Keep examples tied to the connected database.
 - Keep filters, chart aggregates and CSV exports consistent. Group category comparisons by actual reporting years and keep each year's shade of green stable under filtering. Detail pages show the full study.

@@ -46,6 +46,7 @@ def create_app(test_config=None):
     app.jinja_env.filters['tonnes'] = lambda n: f'{float(n or 0)/1000:,.1f}'
     app.jinja_env.filters['registry_url'] = lambda name: 'https://clinicaltrials.gov/search?' + urlencode({'term': name})
     app.jinja_env.filters['study_code'] = lambda code: code.removeprefix('MOCK-')
+    app.jinja_env.filters['source_label'] = lambda name: name.removeprefix('MOCK_')
 
     @app.context_processor
     def context():
@@ -95,6 +96,10 @@ def create_app(test_config=None):
         rows = query('SELECT ec.category_name AS category,sd.reporting_year AS year,SUM(er.co2_kg) AS kg ' + JOINS + where + ' GROUP BY ec.category_id,ec.category_name,sd.reporting_year ORDER BY ec.category_name,sd.reporting_year', params)
         available_years = [row['reporting_year'] for row in query('SELECT DISTINCT reporting_year FROM source_document ORDER BY reporting_year')]
         return comparison_data(rows, available_years)
+
+    @app.get('/about')
+    def about():
+        return render_template('about.html')
 
     @app.get('/')
     def home():
@@ -174,7 +179,7 @@ def create_app(test_config=None):
     @app.errorhandler(pymysql.MySQLError)
     def database_error(error):
         app.logger.error('Database request failed (%s)', type(error).__name__)
-        return render_template('error.html', title='Database unavailable', message='Check your database configuration. For the local demo, run: flask --app app init-demo. For MySQL, follow the README setup steps.'), 503
+        return render_template('error.html', title='Study data unavailable', message='We could not load the study data. Please try again shortly, or get in touch using the contact details on the About page.'), 503
 
     @app.errorhandler(404)
     @app.errorhandler(400)

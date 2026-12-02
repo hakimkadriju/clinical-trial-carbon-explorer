@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Explore studies · TrialGreenifier{% endblock %}
 {% block content %}
-<section class="page-heading"><p class="eyebrow">EXPLORE THE DATABASE</p><h1>Find the footprint.</h1><p>Search by study code and narrow the emissions by phase, category, or reporting year.</p></section>
+<section class="page-heading"><p class="eyebrow">EXPLORE CLINICAL STUDIES</p><h1>Find the footprint.</h1><p>Search by study code and narrow the emissions by phase, category, or reporting year.</p></section>
 <form class="filters panel" action="{{ url_for('studies') }}" method="get">
 <div class="search-filter"><label for="q">Study code</label><input id="q" name="q" value="{{ values.q }}" maxlength="100" placeholder="e.g. {{ example_codes[0] if example_codes else 'ONC-001' }}"></div>
 <div><label for="phase">Trial phase</label><select id="phase" name="phase"><option value="">All phases</option>{% for p in phases %}<option value="{{ p.phase_id }}" {% if values.phase==p.phase_id %}selected{% endif %}>{{ p.phase_name }}</option>{% endfor %}</select></div>

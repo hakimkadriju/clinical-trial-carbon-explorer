@@ -9,11 +9,10 @@
 </head>
 <body>
   <header class="header"><a class="brand" href="{{ url_for('home') }}"><span class="brand-icon" aria-hidden="true">T</span><span>Clinical trial emissions<br><strong>TrialGreenifier</strong></span></a>
-    <nav aria-label="Main navigation"><a href="{{ url_for('home') }}" {% if request.endpoint=='home' %}aria-current="page"{% endif %}>Overview</a><a href="{{ url_for('studies') }}" {% if request.endpoint in ['studies','detail'] %}aria-current="page"{% endif %}>Explore studies</a><a href="{{ url_for('home') }}#about">About</a></nav>
-    <span class="backend">{{ 'SQLite demo' if backend=='sqlite' else 'MySQL connected' }}</span>
+    <nav aria-label="Main navigation"><a href="{{ url_for('home') }}" {% if request.endpoint=='home' %}aria-current="page"{% endif %}>Overview</a><a href="{{ url_for('studies') }}" {% if request.endpoint in ['studies','detail'] %}aria-current="page"{% endif %}>Explore studies</a><a href="{{ url_for('about') }}" {% if request.endpoint=='about' %}aria-current="page"{% endif %}>About</a></nav>
+    <a class="header-contact" href="{{ url_for('about') }}#contact">Contact</a>
   </header>
-  <div class="notice">Teaching prototype · Generated studies and emissions are illustrative, with no verified factors or real trial association.</div>
   <main id="main">{% block content %}{% endblock %}</main>
-  <footer><span>TrialGreenifier</span><span>FHNW · Database application · {{ 'Independent demo database' if backend=='sqlite' else 'MySQL database' }}</span></footer>
+  <footer><span>TrialGreenifier · Clinical trial emissions</span><span>Hakim Kadriju · <a href="{{ url_for('about') }}#contact">Contact</a></span></footer>
 </body>
 </html>

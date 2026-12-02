@@ -25,6 +25,7 @@ This is the project index for **TrialGreenifier**, the FHNW database assignment.
 - [x] Run automated route/data checks and real MySQL 8 integration in GitHub Actions; cover code-only search, existing demo compatibility and grouped charts. The workflow checks Python 3.11 and 3.12.
 - [x] Add repository instructions for future coding-agent sessions (`AGENTS.md`).
 - [x] Export a complete teacher-facing MySQL schema/data snapshot from the actual demo, with six CSV tables, checksums and reproduction instructions.
+- [x] Refine public-facing wording, remove exercise/backend banners, and add a dedicated About page with category descriptions, yearly comparisons, one concise mock-data note and Hakim's contact details.
 
 ## Remaining local setup — requires the user's laptop
 
@@ -33,7 +34,7 @@ This is the project index for **TrialGreenifier**, the FHNW database assignment.
 - [ ] In MySQL Workbench, select `clinical_trial_emissions` and execute `sql/mock_data_mysql.sql`.
 - [ ] Run `sql/verify_data.sql`; expected totals for the original export plus generated data are 15 studies, 3 phases, 40 study phases, 5 categories, 31 source documents and 366 emission records.
 - [ ] Configure a SELECT-only local web account and ignored `.env` connection settings.
-- [ ] Launch Flask locally and verify MySQL connectivity using the header and `/health`.
+- [ ] Launch Flask locally and verify MySQL connectivity using `/health`.
 - [ ] Rehearse the presentation using `docs/demo_walkthrough.md` and the actual MySQL connection.
 
 The cloud development session has no access to the MySQL instance on the user's laptop. Passing the isolated MySQL integration does not mean these local steps have been performed.

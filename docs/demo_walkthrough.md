@@ -10,4 +10,4 @@ Website name: **TrialGreenifier**. Purpose: explore the footprint of clinical re
 6. Return to the results, reset filters and export CSV. Try a nonexistent study name to demonstrate the empty state.
 7. Show the repository, README, mock-data script and test workflow. Explain that the local credentials are in ignored `.env`, while the website account can be read-only.
 
-Before submission: run with `DB_BACKEND=mysql` and confirm the header and `/health`. The independent SQLite preview is for convenience and is not evidence of your local MySQL connection.
+Before submission: run with `DB_BACKEND=mysql` and confirm `/health` returns `backend: mysql`. The independent SQLite preview is for convenience and is not evidence of your local MySQL connection. Visit `/about` for the project description, categories, concise data note and contact details.

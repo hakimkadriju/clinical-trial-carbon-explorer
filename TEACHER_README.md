@@ -35,7 +35,7 @@ If Python 3.12 is installed, replace `py -3.11` with `py -3.12`. On macOS/Linux 
 .\.venv\Scripts\python.exe -m flask --app app run
 ```
 
-6. Open **http://127.0.0.1:5000**. The header should read **MySQL connected**. http://127.0.0.1:5000/health should return `status: ok` and `backend: mysql`. Leave the terminal running while using the website.
+6. Open **http://127.0.0.1:5000**. http://127.0.0.1:5000/health should return `status: ok` and `backend: mysql`. The public interface omits backend labels; `/health` is the connection check. Leave the terminal running while using the website.
 
 The app does not run the snapshot automatically and does not write to MySQL during browsing. The stored FLOAT type matches the original database and can introduce minor rounding differences after import; individual emissions are specified to two decimal places in the snapshot.
 

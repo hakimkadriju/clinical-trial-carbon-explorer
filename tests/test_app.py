@@ -86,8 +86,43 @@ def test_unavailable_database_does_not_leak_credentials(tmp_path):
     app = create_app({'TESTING':True,'DB_BACKEND':'sqlite','SQLITE_PATH':str(tmp_path/'missing.db')})
     response = app.test_client().get('/')
     assert response.status_code == 503
-    assert b'Database unavailable' in response.data
+    assert b'Study data unavailable' in response.data
     assert not (tmp_path/'missing.db').exists()
+
+
+def test_about_explains_the_explorer_and_shows_contact_details(client):
+    response = client.get('/about')
+    assert response.status_code == 200
+    page = response.text
+    for category in ['Transport','Drug Manufacturing','Monitoring','Patient Travel','Sample Logistics']:
+        assert category in page
+    assert 'Hakim Kadriju' in page
+    assert 'Master in Environmental Technologies' in page
+    assert 'mailto:hakim.kadriju@students.fhnw.ch' in page
+    assert page.count('mock data') == 1
+    assert 'rather than represent measured clinical trial emissions' in page
+    assert 'reporting years' in page
+    assert 'href="/about" aria-current="page"' in page
+
+
+def test_about_and_contact_still_work_when_database_is_unavailable(tmp_path):
+    app = create_app({'TESTING':True,'DB_BACKEND':'sqlite','SQLITE_PATH':str(tmp_path/'missing.db')})
+    client = app.test_client()
+    assert client.get('/about').status_code == 200
+    error = client.get('/')
+    assert error.status_code == 503
+    assert b'flask --app' not in error.data
+    assert b'/about#contact' in error.data
+
+
+@pytest.mark.parametrize('url',['/','/studies','/studies/1'])
+def test_public_pages_use_product_wording_without_repeated_disclaimers(client,url):
+    response = client.get(url)
+    assert response.status_code == 200
+    page = response.text
+    for wording in ['Teaching','teaching application','prototype','SQLite demo','Independent demo','FICTIONAL STUDY','mock data','Database application','co2_kg']:
+        assert wording not in page
+    assert 'href="/about"' in page
 
 
 def test_generated_dataset_integrity_and_demo_command(tmp_path):

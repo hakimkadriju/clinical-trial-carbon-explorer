@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}About · TrialGreenifier{% endblock %}
+{% block content %}
+<section class="about-heading"><p class="eyebrow">ABOUT TRIALGREENIFIER</p><h1>Understanding the footprint<br>of clinical research.</h1><p class="intro">TrialGreenifier brings clinical study emissions into one place, showing how they are distributed across trial activities, study phases, and reporting years.</p></section>
+<div class="about-layout">
+  <div class="about-content">
+    <section class="panel about-purpose"><h2>Explore emissions by study</h2><p>Search by study code to view a study’s carbon footprint and the contribution of each emission category. Filter by trial phase or reporting year to focus on a particular part of the study, and explore the records behind the totals.</p><p>Emissions are shown as carbon dioxide equivalents (CO₂e), in kilograms or tonnes, so different activities can be viewed on a common basis.</p><a href="{{ url_for('studies') }}">Explore studies</a></section>
+    <section class="panel about-categories"><p class="eyebrow">EMISSION CATEGORIES</p><h2>From medicines to study visits</h2><dl>
+      <div><dt>Transport</dt><dd>Movement of trial supplies and equipment.</dd></div>
+      <div><dt>Drug Manufacturing</dt><dd>Production of investigational medicines.</dd></div>
+      <div><dt>Monitoring</dt><dd>Activities used to oversee the conduct of a trial.</dd></div>
+      <div><dt>Patient Travel</dt><dd>Journeys associated with study participation.</dd></div>
+      <div><dt>Sample Logistics</dt><dd>Transport and handling of study samples.</dd></div>
+    </dl></section>
+    <section class="panel"><h2>Compare emissions over time</h2><p>Yearly breakdowns show how emissions are distributed over a study’s reporting period. Grouped bar charts place the years side by side for each category, making changes in the recorded footprint easier to see.</p><p>Use the reporting-year filter to examine one year, or view all available years together. The figures behind each chart can be viewed in a table, and matching emission records can be downloaded as CSV.</p></section>
+    <section class="data-note" aria-label="About the current data"><h2>About the current data</h2><p>The current dataset contains mock data and is intended only to illustrate the explorer’s functionality, rather than represent measured clinical trial emissions.</p></section>
+  </div>
+  <aside class="panel contact-card" id="contact"><p class="eyebrow">CONTACT</p><h2>Hakim Kadriju</h2><p class="contact-programme">Master in Environmental Technologies</p><p>For questions about TrialGreenifier or potential collaborations, please get in touch.</p><a class="contact-email" href="mailto:hakim.kadriju@students.fhnw.ch">hakim.kadriju@students.fhnw.ch</a></aside>
+</div>
+{% endblock %}

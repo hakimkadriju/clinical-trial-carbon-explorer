@@ -1,6 +1,6 @@
 # Project topics and task status
 
-This is the project index for **TrialGreenifier**, the FHNW database assignment. The GitHub repository name remains `clinical-trial-carbon-explorer`.
+This is the project index for **neXtrial**, the FHNW database assignment. The GitHub repository name remains `clinical-trial-carbon-explorer`.
 
 ## Assignment implementation — completed
 
@@ -41,14 +41,15 @@ The cloud development session has no access to the MySQL instance on the user's 
 
 ## Website branding — completed
 
-- [x] Select the public-facing name: **TrialGreenifier**, chosen by the user.
+- [x] Add the approved flowing X/loop icon to the header and browser tab.
+- [x] Select the public-facing name: **neXtrial**, chosen by the user.
 - [x] Apply the chosen name consistently to navigation, browser titles, homepage/footer, README and project documentation. Preserve the existing repository URL.
 
 ## Optional future topics — outside the current assignment implementation
 
 ### Ideas from the CanIsoNet reference review
 
-The [reference review](reference_review_canisonet.md) compares its code and live interface with TrialGreenifier. These are proposed enhancements, not completed work or additional assignment requirements:
+The [reference review](reference_review_canisonet.md) compares its code and live interface with neXtrial. These are proposed enhancements, not completed work or additional assignment requirements:
 
 - [x] Add clickable example-code buttons based on available study records.
 - [ ] Add an in-app Help page covering the data model, filters, units and fictional-data limitations.

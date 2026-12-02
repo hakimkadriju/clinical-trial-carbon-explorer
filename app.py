@@ -1,4 +1,4 @@
-"""TrialGreenifier — Flask interface to the six-table clinical trial SQL model."""
+"""neXtrial — Flask interface to the six-table clinical trial SQL model."""
 import csv
 import io
 import os

@@ -1,4 +1,4 @@
-# TrialGreenifier: teacher reproduction guide
+# neXtrial: teacher reproduction guide
 
 ## What this submission contains
 

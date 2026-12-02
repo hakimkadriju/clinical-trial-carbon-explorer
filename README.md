@@ -1,8 +1,8 @@
-# TrialGreenifier
+# neXtrial
 
 A Flask interface to the existing MySQL clinical-trial emissions database. Browse studies, search by study code, combine phase/category/year filters, compare emission categories across reporting years, inspect source documents, and export matching emission records as CSV.
 
-**TrialGreenifier — explore the footprint of clinical research.** The website name is TrialGreenifier; the GitHub repository retains its original `clinical-trial-carbon-explorer` address.
+**neXtrial — explore the footprint of clinical research.** The website name is neXtrial; the GitHub repository retains its original `clinical-trial-carbon-explorer` address.
 
 Project status and all implementation topics are tracked in [the roadmap](docs/ROADMAP.md). Repository guidance for coding-agent sessions is in [AGENTS.md](AGENTS.md); this file supplies instructions and does not install a background agent.
 
@@ -20,7 +20,7 @@ When filters identify one study, the results include a grouped bar chart of emis
 
 ## Local address and public domain
 
-`http://127.0.0.1:5000` points to the Flask process on your own computer. You may also use `http://localhost:5000`; the application still needs to be running. A public address containing TrialGreenifier requires a Python-capable hosting service, a hosted database and either a provider subdomain or a registered custom domain with DNS/HTTPS configured. Domain availability has not been checked and no domain has been purchased or public deployment created. Hosting and domain registration are separate from naming the application or GitHub repository.
+`http://127.0.0.1:5000` points to the Flask process on your own computer. You may also use `http://localhost:5000`; the application still needs to be running. A public address containing neXtrial requires a Python-capable hosting service, a hosted database and either a provider subdomain or a registered custom domain with DNS/HTTPS configured. Domain availability has not been checked and no domain has been purchased or public deployment created. Hosting and domain registration are separate from naming the application or GitHub repository.
 
 ## Run immediately with the independent demo
 
@@ -124,3 +124,5 @@ Local tests cover expected sums and filters, zero results, source traceability, 
 **Do not rerun `sql/original_export.sql` against your populated database.** It contains `DROP TABLE` statements and recreates the original tables. It is retained as an archive and integration-test input.
 
 The Flask development server is intended for local demonstration. No public production deployment is configured. The optional `package.json` is only a managed-preview launcher after a POSIX `.venv` is installed; Node is not needed to run the application.
+
+The approved neXtrial icon is used in the header and browser tab. Existing database/schema names and teacher-export filenames retain their original names for compatibility. To update through GitHub Desktop, follow [the Windows update guide](docs/updating_windows.md).

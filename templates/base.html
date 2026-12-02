@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Explore clinical trial carbon emissions by study, phase, category and reporting year.">
-  <title>{% block title %}TrialGreenifier · Clinical trial emissions{% endblock %}</title>
+  <title>{% block title %}neXtrial · Clinical trial emissions{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static',filename='nextrial-icon.svg') }}">
   <script defer src="{{ url_for('static',filename='app.js') }}"></script>
 </head>
 <body>
-  <header class="header"><a class="brand" href="{{ url_for('home') }}"><span class="brand-icon" aria-hidden="true">T</span><span>Clinical trial emissions<br><strong>TrialGreenifier</strong></span></a>
+  <header class="header"><a class="brand" href="{{ url_for('home') }}"><img class="brand-icon" src="{{ url_for('static',filename='nextrial-icon.svg') }}" alt="" width="64" height="64"><span>Clinical trial emissions<br><strong>neXtrial</strong></span></a>
     <nav aria-label="Main navigation"><a href="{{ url_for('home') }}" {% if request.endpoint=='home' %}aria-current="page"{% endif %}>Overview</a><a href="{{ url_for('studies') }}" {% if request.endpoint in ['studies','detail'] %}aria-current="page"{% endif %}>Explore studies</a><a href="{{ url_for('about') }}" {% if request.endpoint=='about' %}aria-current="page"{% endif %}>About</a></nav>
     <a class="header-contact" href="{{ url_for('about') }}#contact">Contact</a>
   </header>
   <main id="main">{% block content %}{% endblock %}</main>
-  <footer><span>TrialGreenifier · Clinical trial emissions</span><span>Hakim Kadriju · <a href="{{ url_for('about') }}#contact">Contact</a></span></footer>
+  <footer><span>neXtrial · Clinical trial emissions</span><span>Hakim Kadriju · <a href="{{ url_for('about') }}#contact">Contact</a></span></footer>
 </body>
 </html>

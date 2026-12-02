@@ -1,28 +1,34 @@
-# Update your existing TrialGreenifier installation on Windows
+# Update neXtrial on Windows with GitHub Desktop
 
-These instructions assume the working application is in `C:\Users\hakim\TrialGreenifier`.
+Use the repository folder already connected to GitHub Desktop. Its folder name can remain TrialGreenifier or TrialGreenifier-Git; renaming the website does not require renaming your folders.
 
-1. In the PowerShell window where Flask is running, press **Ctrl+C**.
-2. Open the [GitHub repository](https://github.com/hakimkadriju/clinical-trial-carbon-explorer), click **Code → Download ZIP**, then extract it to a different temporary folder.
-3. Open the extracted folder that contains `app.py`. Copy its **contents** into `C:\Users\hakim\TrialGreenifier`. Choose **Replace the files in the destination** when prompted. Copy the contents, rather than placing the whole extracted folder inside the existing project.
-4. Preserve your existing `.venv` folder, `.env` file (if configured), and `instance` folder. They are not included in the repository ZIP. Do not delete the working project folder or its database before copying.
-5. In PowerShell, run:
+1. In the PowerShell window running Flask, press **Ctrl+C** to stop it.
+2. Open **GitHub Desktop**. Select **clinical-trial-carbon-explorer** under **Current repository**, and **main** under **Current branch**.
+3. Click **Fetch origin**. If **Pull origin** appears, click it and wait until it finishes. If it says the branch is up to date, there is nothing further to pull. If Desktop reports conflicting local changes, stop and resolve those before continuing; do not discard files blindly.
+4. In GitHub Desktop, choose **Repository → Show in Explorer**. This is the updated project folder. Click File Explorer's address bar, type `powershell`, then press Enter to open PowerShell in that exact folder.
+5. Start the website with your existing virtual environment:
 
 ```powershell
-cd "C:\Users\hakim\TrialGreenifier"
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m flask --app app run
+.\.venv\Scripts\python.exe -m flask --app app run --debug
 ```
 
-6. Open http://127.0.0.1:5000 or http://localhost:5000. Press **Ctrl+F5** in the browser to reload the updated CSS and JavaScript.
+If you previously used the independent SQLite demo and have no `.env` selecting it, use:
 
-There is no need to recreate the environment or run `init-demo` again. Existing data stays compatible. If using an existing MySQL connection, retain its `.env` settings.
+```powershell
+$env:DB_BACKEND="sqlite"
+.\.venv\Scripts\python.exe -m flask --app app run --debug
+```
 
-## Check the new features
+Keep your existing MySQL `.env` settings if you use MySQL instead.
 
-- On the homepage, press either example-code button. The search field fills with a code such as `ONC-001`; press **Go**.
-- Search uses study codes only. Searching an indication such as `Oncology` returns no studies unless that word is literally part of a stored study code.
-- Study codes in the interface and CSV no longer display the internal `MOCK-` prefix.
-- A single study's results include grouped bars for each emission category, one green shade per reporting year. All actual years appear, rather than an assumed three-year period.
-- Open a study's detail page to see the full study's grouped chart. Phase/category/year filters on search results narrow that result chart.
-- Click **View chart values** for the numerical matrix behind the grouped bars.
+6. Open http://127.0.0.1:5000 and press **Ctrl+F5** to refresh cached styles. The header should show the green X/loop icon and **neXtrial**. Check About and the browser tab as well.
+
+This branding update adds no Python dependencies and requires no database import, new virtual environment or `init-demo`. Keep `.venv`, `.env` and `instance` in place. Do not extract a fresh ZIP over the GitHub Desktop checkout.
+
+For future updates, repeat the same steps. Only install requirements again if a future update changes them:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+`--debug` is for development on your own computer. The website remains at the same local address; changing the brand does not register a public domain.

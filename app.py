@@ -9,10 +9,10 @@ from urllib.parse import urlencode
 import click
 import pymysql
 from dotenv import load_dotenv
-from flask import Flask, Response, abort, render_template, request
+from flask import Flask, Response, abort, jsonify, render_template, request
 
 from db import close_db, query
-from charts import comparison_data, render_comparison
+from charts import comparison_data
 from seed import init_sqlite
 
 ROOT = Path(__file__).resolve().parent
@@ -147,14 +147,86 @@ def create_app(test_config=None):
         return render_template('detail.html', study=found[0], records=records, phases=phases, totals=totals, categories=categories, years=years,
             comparison=grouped_categories(values, study_id), comparison_study=found[0], export_query='')
 
-    @app.get('/charts/studies/<int:study_id>.svg')
-    def study_chart(study_id):
-        found = query('SELECT study_code FROM study WHERE study_id=?', (study_id,))
+
+    # Read-only REST API. JSON results come from the same SQL queries as the HTML pages.
+    # Example: /api/studies?q=ONC-001&phase=1&year=2025
+    @app.get('/api/studies')
+    def api_studies():
+        values = filters()
+        where, params = where_for(values)
+        raw_limit = request.args.get('limit', '50')
+        raw_offset = request.args.get('offset', '0')
+        if (not raw_limit.isascii() or not raw_limit.isdigit()
+                or not 1 <= len(raw_limit) <= 3 or not 1 <= int(raw_limit) <= 100):
+            abort(400, 'limit must be an integer between 1 and 100.')
+        if (not raw_offset.isascii() or not raw_offset.isdigit()
+                or len(raw_offset) > 9):
+            abort(400, 'offset must be a nonnegative integer.')
+        limit, offset = int(raw_limit), int(raw_offset)
+        from_clause = """FROM study s LEFT JOIN study_phase sp ON sp.study_id=s.study_id
+            LEFT JOIN phase p ON p.phase_id=sp.phase_id
+            LEFT JOIN emission_record er ON er.study_phase_id=sp.study_phase_id
+            LEFT JOIN source_document sd ON sd.source_id=er.source_id
+            LEFT JOIN emission_category ec ON ec.category_id=sd.category_id"""
+        grouped = """SELECT s.study_id,s.study_code,s.study_name,
+            COUNT(DISTINCT sp.phase_id) AS phases,
+            COUNT(er.emission_id) AS records,COALESCE(SUM(er.co2_kg),0) AS kg """
+        base = grouped + from_clause + where + ' GROUP BY s.study_id,s.study_code,s.study_name'
+        total = query('SELECT COUNT(*) AS n FROM (' + base + ') AS matches', params)[0]['n']
+        rows = query(base + ' ORDER BY s.study_id LIMIT ? OFFSET ?', [*params,limit,offset])
+        return jsonify({
+            'data': [{
+                'study_id': int(row['study_id']),
+                'study_code': row['study_code'].removeprefix('MOCK-'),
+                'study_name': row['study_name'],
+                'phase_count': int(row['phases']),
+                'emission_record_count': int(row['records']),
+                'total_co2_kg': round(float(row['kg']), 2)
+            } for row in rows],
+            'pagination': {'limit': limit, 'offset': offset, 'total': int(total)},
+            'filters': values
+        })
+
+    @app.get('/api/studies/<int:study_id>')
+    def api_study_detail(study_id):
+        found = query('SELECT * FROM study WHERE study_id=?', (study_id,))
         if not found:
-            abort(404)
-        data = grouped_categories(filters(), study_id)
-        svg = render_comparison(data, found[0]['study_code'].removeprefix('MOCK-'))
-        return Response(svg, mimetype='image/svg+xml', headers={'Cache-Control':'no-store'})
+            return jsonify({'error': 'Study not found', 'status': 404}), 404
+        study = found[0]
+        phases = query("""SELECT p.phase_name,sp.start_year,sp.end_year
+            FROM study_phase sp JOIN phase p ON p.phase_id=sp.phase_id
+            WHERE sp.study_id=? ORDER BY p.phase_id,sp.start_year""", (study_id,))
+        records = query("""SELECT er.emission_id,p.phase_name,ec.category_name,
+            sd.document_name,sd.reporting_year,er.co2_kg """ + JOINS +
+            ' WHERE s.study_id=? ORDER BY sd.reporting_year,p.phase_id,ec.category_name', (study_id,))
+        return jsonify({
+            'study_id': int(study['study_id']),
+            'study_code': study['study_code'].removeprefix('MOCK-'),
+            'study_name': study['study_name'],
+            'phases': [dict(p) for p in phases],
+            'emissions': [{
+                'emission_id': int(row['emission_id']),
+                'phase': row['phase_name'],
+                'category': row['category_name'],
+                'source_document': row['document_name'].removeprefix('MOCK_'),
+                'reporting_year': int(row['reporting_year']),
+                'co2_kg': round(float(row['co2_kg']), 2)
+            } for row in records],
+            'total_co2_kg': round(sum(float(row['co2_kg']) for row in records), 2)
+        })
+
+    @app.get('/api/emissions')
+    def api_emissions():
+        values = filters()
+        totals, categories, years = aggregates(values)
+        return jsonify({
+            'filters': values,
+            'study_count': int(totals['studies']),
+            'record_count': int(totals['records']),
+            'total_co2_kg': round(float(totals['kg']), 2),
+            'by_category': [{'category': r['label'], 'co2_kg': round(float(r['kg']), 2)} for r in categories],
+            'by_year': [{'year': int(r['label']), 'co2_kg': round(float(r['kg']), 2)} for r in years]
+        })
 
     @app.get('/export.csv')
     def export():
@@ -179,11 +251,15 @@ def create_app(test_config=None):
     @app.errorhandler(pymysql.MySQLError)
     def database_error(error):
         app.logger.error('Database request failed (%s)', type(error).__name__)
+        if request.path.startswith('/api/'):
+            return jsonify({'error': 'Database temporarily unavailable', 'status': 503}), 503
         return render_template('error.html', title='Study data unavailable', message='We could not load the study data. Please try again shortly, or get in touch using the contact details on the About page.'), 503
 
     @app.errorhandler(404)
     @app.errorhandler(400)
     def request_error(error):
+        if request.path.startswith('/api/'):
+            return jsonify({'error': error.description, 'status': error.code}), error.code
         return render_template('error.html', title='Page not found' if error.code==404 else 'Invalid request', message=error.description), error.code
 
     @app.after_request

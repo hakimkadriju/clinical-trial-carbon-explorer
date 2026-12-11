@@ -10,13 +10,27 @@ Project status and all implementation topics are tracked in [the roadmap](docs/R
 
 **Do I need Flask to view it?** The machine running this application needs Python and the packages in `requirements.txt`, which include Flask. Install them together using the commands below. A visitor to a hosted version needs only a browser. This repository currently provides a locally runnable app, rather than a public hosted website.
 
-**Already running an earlier copy on Windows?** Follow [the update instructions](docs/updating_windows.md). Preserve `.venv`, `.env` and `instance`; install the updated requirements to add Matplotlib. The existing demo database remains compatible.
+**Already running an earlier copy on Windows?** Follow [the update instructions](docs/updating_windows.md). Preserve `.venv`, `.env` and `instance`; install the updated requirements (Matplotlib is no longer required). The existing demo database remains compatible.
 
 ## Study code search and yearly comparison
 
 The two example buttons populate the study-code field without submitting it. Press Go to search; indications such as `Oncology` are not searched. Displayed and exported study codes omit the legacy `MOCK-` prefix: for example, `MOCK-ONC-001` is shown and searched as `ONC-001`. Stored IDs and values are preserved, so existing SQLite/MySQL databases do not need to be rebuilt.
 
-When filters identify one study, the results include a grouped bar chart of emission categories by reporting year. The same chart appears in study details. Matplotlib renders it as SVG on the Flask server. Years use consistent dark-to-light green shades, the y-axis starts at zero, and all available reporting years are shown (some demo studies span four years). Expand the values table for exact numbers; a dash means no record was reported for that category/year, rather than a measured zero. Filters apply to chart totals and CSV consistently.
+When filters identify one study, the results include a grouped bar chart of emission categories by reporting year. The same chart appears in study details. JavaScript renders it as accessible SVG directly in the browser using SQL aggregates supplied by Flask. Years use consistent dark-to-light green shades, the y-axis starts at zero, and all available reporting years are shown (some demo studies span four years). Expand the values table for exact numbers; a dash means no record was reported for that category/year, rather than a measured zero. Filters apply to chart totals and CSV consistently.
+
+## REST API and JavaScript charts
+
+The website keeps HTML pages for people and has a separate read-only JSON API for software clients.
+
+| Endpoint | Example | Result |
+|---|---|---|
+| `GET /api/studies` | `/api/studies?q=ONC-001&phase=1&year=2025` | Matching studies and emissions totals |
+| `GET /api/studies/<study_id>` | `/api/studies/1` | One study, phases and source-linked emission records |
+| `GET /api/emissions` | `/api/emissions?category=1&year=2025` | Totals grouped by category and year |
+
+The same query parameters as the results page apply: `q` is a partial study **code** match, while `phase`, `category` and `year` narrow emissions. `/api/studies` also accepts `limit` (1–100, default 50) and `offset` (0 or greater) for pagination. All amounts are returned in **kg**; the HTML pages display tonnes. Nonexistent study IDs return 404. SQL queries bind user-supplied values rather than concatenating them.
+
+JavaScript in `static/charts.js` creates the charts as accessible SVG directly in the browser from database aggregates embedded in the server-rendered page. Chart values remain in HTML, including the expandable study comparison table. The category and year graphs are not hardcoded and update after applying server-side SQL filters. No chart CDN or third-party account is required. `charts.py` now prepares category/year comparison data; Matplotlib and the former `/charts/studies/<id>.svg` endpoint are no longer used.
 
 ## Local address and public domain
 

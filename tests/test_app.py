@@ -198,19 +198,42 @@ def test_grouped_chart_values_missing_records_and_stable_year_colors(client):
     assert 'comparison-chart' not in client.get('/studies').text
 
 
-def test_chart_svg_and_filters(client):
-    from xml.etree import ElementTree
-    svg = client.get('/charts/studies/1.svg')
-    assert svg.status_code == 200
-    assert svg.mimetype == 'image/svg+xml'
-    root = ElementTree.fromstring(svg.data)
-    text = ' '.join(root.itertext())
-    assert '2025' in text and '2026' in text
-    assert 'Drug' in text and 'Transport' in text
-    narrowed = client.get('/charts/studies/1.svg?year=2025&category=1')
-    root = ElementTree.fromstring(narrowed.data)
-    text = ' '.join(root.itertext())
-    assert '2025' in text and '2026' not in text and 'Drug' not in text
-    assert b'No emission records' in client.get('/charts/studies/1.svg?year=2020').data
-    assert client.get('/charts/studies/999.svg').status_code == 404
-    assert client.get('/charts/studies/1.svg?year=bad').status_code == 400
+def test_rest_list_filters_pagination_and_validation(client):
+    response = client.get('/api/studies')
+    assert response.status_code == 200 and response.mimetype == 'application/json'
+    assert response.json['pagination'] == {'limit': 50, 'offset': 0, 'total': 3}
+    assert len(response.json['data']) == 3
+    assert client.get('/api/studies?q=ONC-1').json['data'][0]['total_co2_kg'] == 3000
+    narrowed = client.get('/api/studies?q=ONC-1&phase=1&category=1&year=2025').json
+    assert narrowed['pagination']['total'] == 1
+    assert narrowed['data'][0]['total_co2_kg'] == 1000
+    assert client.get('/api/studies?limit=1&offset=1').json['data'][0]['study_code'] == 'CAR-2'
+    assert client.get('/api/studies?q=Oncology').json['pagination']['total'] == 0
+    for url in ['/api/studies?limit=0','/api/studies?limit=101',
+                '/api/studies?offset=-1','/api/studies?phase=abc']:
+        assert client.get(url).status_code == 400
+
+
+def test_rest_detail_emissions_and_404(client):
+    response = client.get('/api/studies/1')
+    assert response.status_code == 200 and response.mimetype == 'application/json'
+    assert response.json['study_code'] == 'ONC-1'
+    assert response.json['total_co2_kg'] == 3000
+    assert len(response.json['emissions']) == 2
+    assert response.json['phases'][0]['start_year'] == 2025
+    missing = client.get('/api/studies/999')
+    assert missing.status_code == 404 and missing.json['error'] == 'Study not found'
+
+
+def test_rest_emission_summary_and_browser_charts(client):
+    summary = client.get('/api/emissions?phase=1&year=2025')
+    assert summary.status_code == 200
+    assert summary.json['total_co2_kg'] == 1500
+    assert summary.json['record_count'] == 2
+    assert summary.json['by_year'][0]['year'] == 2025
+    page = client.get('/studies?q=ONC-1')
+    assert b'data-chart="grouped"' in page.data
+    assert b'charts.js' in page.data
+    assert b'View chart values' in page.data
+    assert b'/charts/studies/1.svg' not in page.data
+    assert b'data-chart="horizontal"' in client.get('/').data

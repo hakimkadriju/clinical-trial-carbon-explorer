@@ -1,10 +1,12 @@
 <section class="charts" aria-label="Emissions statistics">
   <article class="panel"><div class="panel-heading"><div><p class="eyebrow">EMISSION HOTSPOTS</p><h2>By category</h2></div><span class="unit">t CO₂e</span></div>
-    {% set peak=categories|map(attribute='kg')|max if categories else 0 %}
-    {% for item in categories %}<div class="bar-row"><div class="bar-label"><span>{{ item.label }}</span><strong>{{ item.kg|tonnes }}</strong></div><meter min="0" max="{{ peak or 1 }}" value="{{ item.kg }}">{{ item.kg|tonnes }} t CO₂e</meter></div>{% else %}<p class="muted">No emissions match this selection.</p>{% endfor %}
+    <div class="js-chart" data-chart="horizontal" data-title="Emissions by category" data-points='{{ categories|tojson|forceescape }}'></div>
+    <noscript><p class="muted">Enable JavaScript for graphical bars. Values are listed below.</p></noscript>
+    <div class="chart-fallback">{% for item in categories %}<div class="bar-label"><span>{{ item.label }}</span><strong>{{ item.kg|tonnes }} t</strong></div>{% else %}<p class="muted">No emissions match this selection.</p>{% endfor %}</div>
   </article>
   <article class="panel"><div class="panel-heading"><div><p class="eyebrow">REPORTING PERIOD</p><h2>By year</h2></div><span class="unit">t CO₂e</span></div>
-    {% set peak=years|map(attribute='kg')|max if years else 0 %}
-    {% for item in years %}<div class="bar-row year"><div class="bar-label"><span>{{ item.label }}</span><strong>{{ item.kg|tonnes }}</strong></div><meter min="0" max="{{ peak or 1 }}" value="{{ item.kg }}">{{ item.kg|tonnes }} t CO₂e</meter></div>{% else %}<p class="muted">No reporting years match this selection.</p>{% endfor %}
+    <div class="js-chart" data-chart="horizontal" data-title="Emissions by reporting year" data-points='{{ years|tojson|forceescape }}'></div>
+    <noscript><p class="muted">Enable JavaScript for graphical bars. Values are listed below.</p></noscript>
+    <div class="chart-fallback">{% for item in years %}<div class="bar-label"><span>{{ item.label }}</span><strong>{{ item.kg|tonnes }} t</strong></div>{% else %}<p class="muted">No reporting years match this selection.</p>{% endfor %}</div>
   </article>
 </section>

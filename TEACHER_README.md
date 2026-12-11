@@ -76,3 +76,7 @@ Study names/codes and amounts were generated for software demonstration. The gen
 Source: https://github.com/hakimkadriju/clinical-trial-carbon-explorer . If the repository is private, use the supplied ZIP rather than relying on repository access. Python dependencies are listed in `requirements.txt`; no virtual environment, local credentials or runtime database files are shipped.
 
 `requirements-dev.txt` adds pytest. Run `python -m pytest -q`; MySQL integration checks require `TEST_MYSQL_HOST` and create/drop only a uniquely named test database. GitHub Actions supplies MySQL 8 and checks Python 3.11/3.12, including the complete snapshot import.
+
+## REST API and front-end graphics
+
+The optional JSON API offers `GET /api/studies?q=ONC-001`, `GET /api/studies/1`, and `GET /api/emissions?year=2025`. The list endpoint also supports `phase`, `category`, `year`, `limit`, and `offset`. It queries the real database configured in `.env`; it does not serve mock values from JavaScript. Python Flask handles SQL and JSON responses, while browser JavaScript (`static/charts.js`) renders interactive SVG bar charts. Exact grouped-chart values remain available in accessible HTML tables.

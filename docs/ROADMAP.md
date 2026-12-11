@@ -14,7 +14,7 @@ This is the project index for **neXtrial**, the FHNW database assignment. The Gi
 - [x] Implement phase, category and reporting-year filters, result tables and empty states.
 - [x] Search study codes only, including studies without emissions; display/export codes without the internal MOCK prefix.
 - [x] Add two example buttons that populate the study-code field without auto-submitting.
-- [x] Compare one study's emission categories across actual reporting years with grouped bars in shades of green; provide an exact-values table and apply the current filters.
+- [x] Compare one study's emission categories across actual reporting years with JavaScript SVG grouped bars in shades of green; provide an exact-values table and apply the current filters.
 - [x] Add category and reporting-year bar charts aligned with the result filters.
 - [x] Add study details, phase timelines and emission/source-document traceability.
 - [x] Add related-research links to ClinicalTrials.gov without inventing registry matches.
@@ -26,6 +26,14 @@ This is the project index for **neXtrial**, the FHNW database assignment. The Gi
 - [x] Add repository instructions for future coding-agent sessions (`AGENTS.md`).
 - [x] Export a complete teacher-facing MySQL schema/data snapshot from the actual demo, with six CSV tables, checksums and reproduction instructions.
 - [x] Refine public-facing wording, remove exercise/backend banners, and add a dedicated About page with category descriptions, yearly comparisons, one concise mock-data note and Hakim's contact details.
+
+## December API and visualization improvements
+
+- [x] Add JSON endpoints for paginated study search, individual study detail and emissions summaries.
+- [x] Expose phase, category, year and code query parameters through the API.
+- [x] Replace server-rendered Matplotlib charts with native JavaScript SVG charts while retaining numeric fallback tables.
+- [ ] Check updated GitHub Actions tests and verify the new JavaScript rendering in a local browser.
+- [ ] Merge the feature branch into main after verification.
 
 ## Remaining local setup — requires the user's laptop
 

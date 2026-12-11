@@ -52,7 +52,7 @@ def test_original_export_additive_seed_and_flask_mysql():
         assert b'1 study found' in client.get('/studies?q=ABC1&phase=1&year=2025&category=1').data
         assert client.get('/studies/1').status_code == 200
         assert client.get('/export.csv?year=2026').status_code == 200
-        assert client.get('/charts/studies/1.svg?year=2026').mimetype == 'image/svg+xml'
+        assert client.get('/api/studies?q=ABC1&year=2026').status_code == 200
         assert b'0 studies found' in client.get('/studies?q=%25').data
         assert client.get('/health').json['backend']=='mysql'
     finally:
@@ -102,7 +102,7 @@ def test_teacher_snapshot_import_recreates_every_row():
         client = app.test_client()
         assert b'12 studies found' in client.get('/studies').data
         assert b'1 study found' in client.get('/studies?q=ONC-001').data
-        assert client.get('/charts/studies/1.svg').status_code==200
+        assert client.get('/api/studies/1').json['study_code']=='ONC-001'
     finally:
         with connection.cursor() as cursor:
             cursor.execute(f'DROP DATABASE IF EXISTS `{name}`')

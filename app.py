@@ -251,11 +251,15 @@ def create_app(test_config=None):
     @app.errorhandler(pymysql.MySQLError)
     def database_error(error):
         app.logger.error('Database request failed (%s)', type(error).__name__)
+        if request.path.startswith('/api/'):
+            return jsonify({'error': 'Database temporarily unavailable', 'status': 503}), 503
         return render_template('error.html', title='Study data unavailable', message='We could not load the study data. Please try again shortly, or get in touch using the contact details on the About page.'), 503
 
     @app.errorhandler(404)
     @app.errorhandler(400)
     def request_error(error):
+        if request.path.startswith('/api/'):
+            return jsonify({'error': error.description, 'status': error.code}), error.code
         return render_template('error.html', title='Page not found' if error.code==404 else 'Invalid request', message=error.description), error.code
 
     @app.after_request

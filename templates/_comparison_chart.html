@@ -1,8 +1,10 @@
 {% if comparison and comparison.years %}
 <section class="panel comparison-panel" aria-label="Study emissions comparison">
   <div class="panel-heading"><div><p class="eyebrow">STUDY YEAR COMPARISON</p><h2>{{ comparison_study.study_code|study_code }} · categories across years</h2></div><span class="unit">t CO₂e</span></div>
-  <p class="muted">Compare each emission category across the available reporting years. Each year has its own shade of green.</p>
-  <div class="comparison-scroll"><img class="comparison-chart" src="{{ url_for('study_chart',study_id=comparison_study.study_id) }}{% if export_query %}?{{ export_query }}{% endif %}" alt="Grouped bar chart of emission categories for {{ comparison_study.study_code|study_code }}. Reporting years: {% for y in comparison.years %}{{ y.year }}{% if not loop.last %}, {% endif %}{% endfor %}. Exact values are available in the table below."></div>
-  <details class="chart-data"><summary>View chart values</summary><div class="table-wrap"><table><caption>Emissions by category and reporting year, in t CO₂e</caption><thead><tr><th scope="col">Category</th>{% for y in comparison.years %}<th scope="col">{{ y.year }}</th>{% endfor %}</tr></thead><tbody>{% for category in comparison.categories %}<tr><th scope="row">{{ category.name }}</th>{% for value in category['values'] %}<td class="numeric">{{ '{:,.3f}'.format(value/1000) if value is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div><p class="muted">A dash means no record was reported for that category and year. It is drawn with no bar.</p></details>
+  <p class="muted">Compare each emission category across available reporting years. Hover or focus bars for exact values.</p>
+  <div class="comparison-scroll">
+    <div class="js-chart js-comparison" data-chart="grouped" data-title="Emissions by category and year" data-comparison='{{ comparison|tojson|forceescape }}'></div>
+  </div>
+  <details class="chart-data"><summary>View chart values</summary><div class="table-wrap"><table><caption>Emissions by category and reporting year, in t CO₂e</caption><thead><tr><th scope="col">Category</th>{% for y in comparison.years %}<th scope="col">{{ y.year }}</th>{% endfor %}</tr></thead><tbody>{% for category in comparison.categories %}<tr><th scope="row">{{ category.name }}</th>{% for value in category['values'] %}<td class="numeric">{{ '{:,.3f}'.format(value/1000) if value is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div><p class="muted">A dash means no record was reported for that category and year, rather than a measured zero.</p></details>
 </section>
 {% endif %}

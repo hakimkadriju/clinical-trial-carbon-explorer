@@ -1,16 +1,17 @@
 # neXtrial
 
-A Flask interface to the existing MySQL clinical-trial emissions database. Browse studies, search by study code, combine phase/category/year filters, compare emission categories across reporting years, inspect source documents, and export matching emission records as CSV.
+neXtrial is a Flask/MySQL application for exploring fictional clinical-trial emissions. It supports study-code search, phase/category/year filters, interactive SVG charts, source traceability, CSV export and a read-only REST API.
 
-**neXtrial — explore the footprint of clinical research.** The website name is neXtrial; the GitHub repository retains its original `clinical-trial-carbon-explorer` address.
+## FHNW submission
 
-Project status and all implementation topics are tracked in [the roadmap](docs/ROADMAP.md). Repository guidance for coding-agent sessions is in [AGENTS.md](AGENTS.md); this file supplies instructions and does not install a background agent.
+- [Setup and demo notes](TEACHER_README.md)
+- [Demo emissions CSV](data/demo_emissions.csv): 360 records with study, phase, category and source details
+- [MySQL snapshot](sql/TrialGreenifier_demo_dump.sql) and [six relational CSVs](data/demo_snapshot/)
+- [Complete project ZIP](submission/TrialGreenifier_teacher_package.zip)
 
-**For the teacher:** [complete handoff package](submission/TrialGreenifier_teacher_package.zip), [reproduction guide](TEACHER_README.md), [complete MySQL demo dump](sql/TrialGreenifier_demo_dump.sql), and [table-by-table CSV snapshot with manifest](data/demo_snapshot/). The dump recreates the independent 12-study demo. Use this complete dump instead of importing the original export and additive seed. No actual clinical studies were used.
+## Development reference
 
-**Do I need Flask to view it?** The machine running this application needs Python and the packages in `requirements.txt`, which include Flask. Install them together using the commands below. A visitor to a hosted version needs only a browser. This repository currently provides a locally runnable app, rather than a public hosted website.
-
-**Already running an earlier copy on Windows?** Follow [the update instructions](docs/updating_windows.md). Preserve `.venv`, `.env` and `instance`; install the updated requirements (Matplotlib is no longer required). The existing demo database remains compatible.
+[Project roadmap](docs/ROADMAP.md) · [Updating an existing Windows checkout](docs/updating_windows.md)
 
 ## Study code search and yearly comparison
 

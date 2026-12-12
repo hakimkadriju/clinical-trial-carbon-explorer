@@ -1,0 +1,361 @@
+emission_id,study_phase_id,study_id,study_code,stored_study_code,study_name,phase_id,phase_name,start_year,end_year,category_id,category_name,source_id,source_document,reporting_year,co2_kg
+1,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,1541.87
+2,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,2560.8
+3,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,1461.32
+4,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,2585.93
+5,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,1288.88
+6,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,1979.77
+7,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,2037.05
+8,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,1264.13
+9,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,2393.79
+10,1,1,ONC-001,MOCK-ONC-001,Aurora Oncology,1,Phase 1,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,1155.57
+11,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,2803.72
+12,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,3962.21
+13,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,1749.72
+14,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,5497.92
+15,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,2597.79
+16,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,3271.94
+17,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,5038.71
+18,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,2281.95
+19,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,6223.26
+20,2,1,ONC-001,MOCK-ONC-001,Aurora Oncology,2,Phase 2,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,2259.39
+21,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,1,Transport,16,MOCK_Transport_2027,2027,4804.94
+22,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,8552.04
+23,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,3,Monitoring,18,MOCK_Monitoring_2027,2027,3588.26
+24,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,6950.26
+25,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3389.53
+26,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,1,Transport,21,MOCK_Transport_2028,2028,4697.02
+27,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,2,Drug Manufacturing,22,MOCK_Drug_Manufacturing_2028,2028,6720.45
+28,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,3,Monitoring,23,MOCK_Monitoring_2028,2028,3381.4
+29,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,4,Patient Travel,24,MOCK_Patient_Travel_2028,2028,11269.84
+30,3,1,ONC-001,MOCK-ONC-001,Aurora Oncology,3,Phase 3,2027,2028,5,Sample Logistics,25,MOCK_Sample_Logistics_2028,2028,3294.79
+31,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,1,Transport,1,MOCK_Transport_2024,2024,1856.34
+32,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,2,Drug Manufacturing,2,MOCK_Drug_Manufacturing_2024,2024,2501.67
+33,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,3,Monitoring,3,MOCK_Monitoring_2024,2024,1805.57
+34,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,4,Patient Travel,4,MOCK_Patient_Travel_2024,2024,3328.48
+35,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,5,Sample Logistics,5,MOCK_Sample_Logistics_2024,2024,1424.94
+36,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,1,Transport,6,MOCK_Transport_2025,2025,2074.82
+37,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,3949.61
+38,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,3,Monitoring,8,MOCK_Monitoring_2025,2025,1289.72
+39,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,3295.98
+40,4,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,1,Phase 1,2024,2025,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,1177.0
+41,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,3775.78
+42,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,4044.62
+43,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,2098.66
+44,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,5869.06
+45,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2852.54
+46,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,3935.0
+47,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,7126.78
+48,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,2925.14
+49,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,5084.03
+50,5,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,2,Phase 2,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,1900.4
+51,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,4890.02
+52,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,8400.17
+53,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,2710.28
+54,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,11836.7
+55,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,3929.85
+56,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,5699.31
+57,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,6967.15
+58,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,4016.22
+59,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,8452.25
+60,6,2,CAR-002,MOCK-CAR-002,Pulse Cardiology,3,Phase 3,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,4315.16
+61,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,3112.08
+62,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,3636.65
+63,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,1644.0
+64,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,4451.13
+65,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2065.01
+66,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,2405.62
+67,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,2816.08
+68,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,1806.54
+69,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,5381.1
+70,7,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,1,Phase 1,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,1864.88
+71,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,4178.53
+72,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,4801.81
+73,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,2412.2
+74,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,6147.1
+75,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,2279.39
+76,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,3089.12
+77,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,4540.64
+78,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,2671.22
+79,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,5118.69
+80,8,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,2,Phase 2,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,2322.14
+81,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,1,Transport,16,MOCK_Transport_2027,2027,6780.99
+82,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,8194.4
+83,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,3,Monitoring,18,MOCK_Monitoring_2027,2027,3680.82
+84,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,8831.45
+85,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3607.08
+86,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,1,Transport,21,MOCK_Transport_2028,2028,7083.57
+87,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,2,Drug Manufacturing,22,MOCK_Drug_Manufacturing_2028,2028,6105.01
+88,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,3,Monitoring,23,MOCK_Monitoring_2028,2028,4549.02
+89,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,4,Patient Travel,24,MOCK_Patient_Travel_2028,2028,10630.6
+90,9,3,DIA-003,MOCK-DIA-003,Glucose Diabetes,3,Phase 3,2027,2028,5,Sample Logistics,25,MOCK_Sample_Logistics_2028,2028,4385.63
+91,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,1,Transport,1,MOCK_Transport_2024,2024,2062.06
+92,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,2,Drug Manufacturing,2,MOCK_Drug_Manufacturing_2024,2024,5481.72
+93,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,3,Monitoring,3,MOCK_Monitoring_2024,2024,2285.71
+94,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,4,Patient Travel,4,MOCK_Patient_Travel_2024,2024,3506.83
+95,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,5,Sample Logistics,5,MOCK_Sample_Logistics_2024,2024,2050.27
+96,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,1,Transport,6,MOCK_Transport_2025,2025,2681.85
+97,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,4824.36
+98,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,3,Monitoring,8,MOCK_Monitoring_2025,2025,1416.03
+99,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,4619.27
+100,10,4,IMM-004,MOCK-IMM-004,Compass Immunology,1,Phase 1,2024,2025,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2133.52
+101,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,5420.95
+102,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,7143.14
+103,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,2845.53
+104,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,8372.34
+105,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2883.04
+106,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,3141.57
+107,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,7743.49
+108,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,3743.35
+109,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,8544.39
+110,11,4,IMM-004,MOCK-IMM-004,Compass Immunology,2,Phase 2,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,2277.19
+111,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,7814.12
+112,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,9780.88
+113,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,3858.51
+114,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,12583.01
+115,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,4708.27
+116,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,6261.61
+117,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,7255.25
+118,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,4934.92
+119,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,8640.1
+120,12,4,IMM-004,MOCK-IMM-004,Compass Immunology,3,Phase 3,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3461.92
+121,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,2375.66
+122,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,3474.27
+123,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,2588.28
+124,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,6437.36
+125,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2728.87
+126,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,2436.03
+127,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,4281.59
+128,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,2629.49
+129,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,6402.49
+130,13,5,NEU-005,MOCK-NEU-005,Horizon Neurology,1,Phase 1,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,1612.44
+131,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,4048.37
+132,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,7652.82
+133,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,2856.59
+134,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,9863.72
+135,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,3205.28
+136,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,4535.19
+137,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,7035.3
+138,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,3009.82
+139,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,9715.1
+140,14,5,NEU-005,MOCK-NEU-005,Horizon Neurology,2,Phase 2,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3187.47
+141,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,1,Transport,16,MOCK_Transport_2027,2027,7614.4
+142,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,9837.84
+143,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,3,Monitoring,18,MOCK_Monitoring_2027,2027,4798.02
+144,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,12758.02
+145,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3921.47
+146,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,1,Transport,21,MOCK_Transport_2028,2028,5414.9
+147,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,2,Drug Manufacturing,22,MOCK_Drug_Manufacturing_2028,2028,10594.26
+148,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,3,Monitoring,23,MOCK_Monitoring_2028,2028,4558.55
+149,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,4,Patient Travel,24,MOCK_Patient_Travel_2028,2028,8898.73
+150,15,5,NEU-005,MOCK-NEU-005,Horizon Neurology,3,Phase 3,2027,2028,5,Sample Logistics,25,MOCK_Sample_Logistics_2028,2028,4381.2
+151,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,1,Transport,1,MOCK_Transport_2024,2024,4164.66
+152,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,2,Drug Manufacturing,2,MOCK_Drug_Manufacturing_2024,2024,6360.96
+153,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,3,Monitoring,3,MOCK_Monitoring_2024,2024,2011.2
+154,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,4,Patient Travel,4,MOCK_Patient_Travel_2024,2024,6748.87
+155,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,5,Sample Logistics,5,MOCK_Sample_Logistics_2024,2024,2069.3
+156,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,1,Transport,6,MOCK_Transport_2025,2025,3393.87
+157,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,5493.95
+158,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,3,Monitoring,8,MOCK_Monitoring_2025,2025,1912.45
+159,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,5752.42
+160,16,6,RES-006,MOCK-RES-006,Breathe Respiratory,1,Phase 1,2024,2025,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2550.92
+161,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,4386.7
+162,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,5447.11
+163,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,3959.5
+164,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,8045.24
+165,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,3099.21
+166,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,6121.58
+167,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,5819.04
+168,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,3652.89
+169,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,10989.88
+170,17,6,RES-006,MOCK-RES-006,Breathe Respiratory,2,Phase 2,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,2758.59
+171,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,4815.55
+172,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,9936.91
+173,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,3982.85
+174,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,11062.95
+175,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,5526.81
+176,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,5670.34
+177,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,8443.69
+178,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,4543.32
+179,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,9777.17
+180,18,6,RES-006,MOCK-RES-006,Breathe Respiratory,3,Phase 3,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3659.28
+181,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,3907.74
+182,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,5308.5
+183,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,2176.92
+184,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,7485.17
+185,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2076.2
+186,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,4636.03
+187,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,6771.66
+188,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,2855.59
+189,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,7868.07
+190,19,7,DER-007,MOCK-DER-007,Clarity Dermatology,1,Phase 1,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,1859.87
+191,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,4682.66
+192,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,9681.38
+193,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,3356.18
+194,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,7327.74
+195,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,4076.28
+196,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,4413.2
+197,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,7055.5
+198,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,3958.03
+199,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,8910.28
+200,20,7,DER-007,MOCK-DER-007,Clarity Dermatology,2,Phase 2,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3395.55
+201,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,1,Transport,16,MOCK_Transport_2027,2027,5016.07
+202,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,11860.32
+203,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,3,Monitoring,18,MOCK_Monitoring_2027,2027,4502.22
+204,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,13703.53
+205,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3428.31
+206,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,1,Transport,21,MOCK_Transport_2028,2028,7295.93
+207,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,2,Drug Manufacturing,22,MOCK_Drug_Manufacturing_2028,2028,12198.15
+208,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,3,Monitoring,23,MOCK_Monitoring_2028,2028,4030.65
+209,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,4,Patient Travel,24,MOCK_Patient_Travel_2028,2028,12901.25
+210,21,7,DER-007,MOCK-DER-007,Clarity Dermatology,3,Phase 3,2027,2028,5,Sample Logistics,25,MOCK_Sample_Logistics_2028,2028,4346.11
+211,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,1,Transport,1,MOCK_Transport_2024,2024,5277.2
+212,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,2,Drug Manufacturing,2,MOCK_Drug_Manufacturing_2024,2024,4807.53
+213,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,3,Monitoring,3,MOCK_Monitoring_2024,2024,2588.96
+214,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,4,Patient Travel,4,MOCK_Patient_Travel_2024,2024,8165.79
+215,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,5,Sample Logistics,5,MOCK_Sample_Logistics_2024,2024,2793.25
+216,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,1,Transport,6,MOCK_Transport_2025,2025,4543.66
+217,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,7743.3
+218,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,3,Monitoring,8,MOCK_Monitoring_2025,2025,3129.4
+219,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,5122.39
+220,22,8,INF-008,MOCK-INF-008,Shield Infectious Disease,1,Phase 1,2024,2025,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2436.0
+221,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,4239.26
+222,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,9344.66
+223,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,4440.18
+224,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,10767.17
+225,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,4592.57
+226,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,4132.41
+227,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,8306.97
+228,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,2861.55
+229,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,10074.35
+230,23,8,INF-008,MOCK-INF-008,Shield Infectious Disease,2,Phase 2,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,3702.6
+231,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,9388.51
+232,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,13878.3
+233,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,5659.2
+234,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,14463.31
+235,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,4113.92
+236,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,9419.82
+237,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,11588.09
+238,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,4900.95
+239,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,8927.38
+240,24,8,INF-008,MOCK-INF-008,Shield Infectious Disease,3,Phase 3,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,4439.06
+241,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,5414.47
+242,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,7284.27
+243,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,2110.92
+244,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,6534.4
+245,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2734.27
+246,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,5533.28
+247,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,8240.4
+248,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,3469.98
+249,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,6329.98
+250,25,9,REN-009,MOCK-REN-009,Stream Renal Health,1,Phase 1,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,2528.9
+251,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,7714.36
+252,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,8426.3
+253,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,3624.19
+254,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,10132.8
+255,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,3491.39
+256,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,6021.58
+257,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,6517.9
+258,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,3284.26
+259,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,8563.63
+260,26,9,REN-009,MOCK-REN-009,Stream Renal Health,2,Phase 2,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,4083.37
+261,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,1,Transport,16,MOCK_Transport_2027,2027,5931.08
+262,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,12822.78
+263,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,3,Monitoring,18,MOCK_Monitoring_2027,2027,3814.97
+264,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,13706.87
+265,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,3743.51
+266,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,1,Transport,21,MOCK_Transport_2028,2028,5886.27
+267,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,2,Drug Manufacturing,22,MOCK_Drug_Manufacturing_2028,2028,14337.88
+268,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,3,Monitoring,23,MOCK_Monitoring_2028,2028,4556.72
+269,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,4,Patient Travel,24,MOCK_Patient_Travel_2028,2028,14683.47
+270,27,9,REN-009,MOCK-REN-009,Stream Renal Health,3,Phase 3,2027,2028,5,Sample Logistics,25,MOCK_Sample_Logistics_2028,2028,4308.5
+271,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,1,Transport,1,MOCK_Transport_2024,2024,5229.1
+272,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,2,Drug Manufacturing,2,MOCK_Drug_Manufacturing_2024,2024,6086.67
+273,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,3,Monitoring,3,MOCK_Monitoring_2024,2024,3340.34
+274,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,4,Patient Travel,4,MOCK_Patient_Travel_2024,2024,5688.36
+275,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,5,Sample Logistics,5,MOCK_Sample_Logistics_2024,2024,2776.65
+276,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,1,Transport,6,MOCK_Transport_2025,2025,4849.7
+277,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,8795.06
+278,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,3,Monitoring,8,MOCK_Monitoring_2025,2025,3159.74
+279,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,8773.12
+280,28,10,HEM-010,MOCK-HEM-010,Beacon Hematology,1,Phase 1,2024,2025,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,2255.45
+281,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,6767.81
+282,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,10027.67
+283,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,5127.24
+284,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,12234.1
+285,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,4397.01
+286,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,7525.75
+287,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,9365.63
+288,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,3012.84
+289,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,8197.35
+290,29,10,HEM-010,MOCK-HEM-010,Beacon Hematology,2,Phase 2,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,3990.24
+291,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,8305.18
+292,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,10772.8
+293,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,6819.53
+294,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,11490.27
+295,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,4530.46
+296,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,6708.8
+297,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,9840.8
+298,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,5724.86
+299,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,17244.22
+300,30,10,HEM-010,MOCK-HEM-010,Beacon Hematology,3,Phase 3,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,5355.28
+301,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,3671.43
+302,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,6285.52
+303,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,4191.3
+304,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,9011.55
+305,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,3985.87
+306,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,4185.63
+307,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,6303.85
+308,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,3353.03
+309,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,8047.86
+310,31,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,1,Phase 1,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,3001.26
+311,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,5807.43
+312,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,10122.08
+313,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,3397.61
+314,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,10903.01
+315,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,5505.99
+316,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,6409.54
+317,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,11707.92
+318,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,4078.51
+319,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,8436.92
+320,32,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,2,Phase 2,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,5453.0
+321,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,1,Transport,16,MOCK_Transport_2027,2027,8705.48
+322,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,12062.96
+323,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,3,Monitoring,18,MOCK_Monitoring_2027,2027,5916.68
+324,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,15030.35
+325,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,6487.63
+326,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,1,Transport,21,MOCK_Transport_2028,2028,10184.06
+327,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,2,Drug Manufacturing,22,MOCK_Drug_Manufacturing_2028,2028,14233.9
+328,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,3,Monitoring,23,MOCK_Monitoring_2028,2028,6300.12
+329,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,4,Patient Travel,24,MOCK_Patient_Travel_2028,2028,14049.45
+330,33,11,OPH-011,MOCK-OPH-011,Focus Ophthalmology,3,Phase 3,2027,2028,5,Sample Logistics,25,MOCK_Sample_Logistics_2028,2028,6518.41
+331,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,1,Transport,1,MOCK_Transport_2024,2024,6089.81
+332,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,2,Drug Manufacturing,2,MOCK_Drug_Manufacturing_2024,2024,6943.43
+333,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,3,Monitoring,3,MOCK_Monitoring_2024,2024,2894.94
+334,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,4,Patient Travel,4,MOCK_Patient_Travel_2024,2024,7696.56
+335,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,5,Sample Logistics,5,MOCK_Sample_Logistics_2024,2024,3430.03
+336,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,1,Transport,6,MOCK_Transport_2025,2025,6742.74
+337,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,10317.1
+338,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,3,Monitoring,8,MOCK_Monitoring_2025,2025,3446.09
+339,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,10289.28
+340,34,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,1,Phase 1,2024,2025,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,3974.98
+341,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,1,Transport,6,MOCK_Transport_2025,2025,6300.29
+342,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,2,Drug Manufacturing,7,MOCK_Drug_Manufacturing_2025,2025,10284.89
+343,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,3,Monitoring,8,MOCK_Monitoring_2025,2025,5642.9
+344,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,4,Patient Travel,9,MOCK_Patient_Travel_2025,2025,10214.88
+345,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,5,Sample Logistics,10,MOCK_Sample_Logistics_2025,2025,4251.67
+346,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,1,Transport,11,MOCK_Transport_2026,2026,6776.4
+347,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,10198.16
+348,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,3,Monitoring,13,MOCK_Monitoring_2026,2026,4943.58
+349,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,14925.15
+350,35,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,2,Phase 2,2025,2026,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,4297.78
+351,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,1,Transport,11,MOCK_Transport_2026,2026,10465.83
+352,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,2,Drug Manufacturing,12,MOCK_Drug_Manufacturing_2026,2026,15518.92
+353,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,3,Monitoring,13,MOCK_Monitoring_2026,2026,4020.36
+354,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,4,Patient Travel,14,MOCK_Patient_Travel_2026,2026,13073.47
+355,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,5,Sample Logistics,15,MOCK_Sample_Logistics_2026,2026,6157.18
+356,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,1,Transport,16,MOCK_Transport_2027,2027,10560.47
+357,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,2,Drug Manufacturing,17,MOCK_Drug_Manufacturing_2027,2027,12003.17
+358,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,3,Monitoring,18,MOCK_Monitoring_2027,2027,5861.39
+359,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,4,Patient Travel,19,MOCK_Patient_Travel_2027,2027,14639.78
+360,36,12,RHE-012,MOCK-RHE-012,Motion Rheumatology,3,Phase 3,2026,2027,5,Sample Logistics,20,MOCK_Sample_Logistics_2027,2027,4520.82

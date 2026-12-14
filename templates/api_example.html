@@ -4,13 +4,15 @@
 <section class="page-heading">
   <p class="eyebrow">DEVELOPER DEMO</p>
   <h1>REST API example</h1>
-  <p>Open the filtered study results directly or browse the project repository.</p>
+  <p>Compare the filtered study page with the JSON returned by the REST API.</p>
 </section>
 <section class="panel">
   <h2>ONC-001: Phase 2 · Patient Travel · 2026</h2>
   <p>The study page opens with these filters already applied.</p>
   {% set study_link = url_for('studies', q='ONC-001', phase=2, category=4, year=2026, _external=True) %}
-  <p style="overflow-wrap: anywhere"><a href="{{ study_link }}">{{ study_link }}</a></p>
+  <p style="overflow-wrap: anywhere"><strong>Study results (HTML):</strong> <a href="{{ study_link }}">{{ study_link }}</a></p>
+  {% set api_link = url_for('api_studies', q='ONC-001', phase=2, category=4, year=2026, _external=True) %}
+  <p style="overflow-wrap: anywhere"><strong>REST API (JSON):</strong> <a href="{{ api_link }}">{{ api_link }}</a></p>
 </section>
 <section class="panel">
   <h2>Project repository</h2>

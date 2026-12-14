@@ -7,7 +7,6 @@ neXtrial is a Flask/MySQL application for exploring fictional clinical-trial emi
 - [Setup and demo notes](TEACHER_README.md)
 - [Demo emissions CSV](data/demo_emissions.csv): 360 records with study, phase, category and source details
 - [MySQL snapshot](sql/TrialGreenifier_demo_dump.sql) and [six relational CSVs](data/demo_snapshot/)
-- [Complete project ZIP](submission/TrialGreenifier_teacher_package.zip)
 
 ## Development reference
 

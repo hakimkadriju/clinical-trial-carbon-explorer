@@ -9,11 +9,12 @@
 <section class="panel">
   <h2>ONC-001: Phase 2 · Patient Travel · 2026</h2>
   <p>The study page opens with these filters already applied.</p>
-  <p><a class="button" href="{{ url_for('studies', q='ONC-001', phase=2, category=4, year=2026) }}">Open filtered study results</a></p>
+  {% set study_link = url_for('studies', q='ONC-001', phase=2, category=4, year=2026, _external=True) %}
+  <p style="overflow-wrap: anywhere"><a href="{{ study_link }}">{{ study_link }}</a></p>
 </section>
 <section class="panel">
   <h2>Project repository</h2>
   <p>Browse the source code, demo data and setup instructions.</p>
-  <a class="button secondary" href="https://github.com/hakimkadriju/clinical-trial-carbon-explorer">View GitHub repository</a>
+  <p style="overflow-wrap: anywhere"><a href="https://github.com/hakimkadriju/clinical-trial-carbon-explorer">https://github.com/hakimkadriju/clinical-trial-carbon-explorer</a></p>
 </section>
 {% endblock %}

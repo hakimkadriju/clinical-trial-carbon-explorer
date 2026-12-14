@@ -4,13 +4,13 @@
 <section class="page-heading">
   <p class="eyebrow">DEVELOPER DEMO</p>
   <h1>REST API example</h1>
-  <p>Open a live JSON response for the fictional study ONC-001, or inspect the Flask code behind it.</p>
+  <p>Open the same filtered study as a website page or as a live JSON response.</p>
 </section>
 <section class="panel">
-  <h2>Try the ONC-001 request</h2>
-  <p><code>GET {{ url_for('api_studies', q='ONC-001') }}</code></p>
-  <p>This read-only endpoint returns matching studies, emission record counts and totals in kg CO₂e.</p>
-  <a class="button" href="{{ url_for('api_studies', q='ONC-001') }}">Open ONC-001 JSON</a>
+  <h2>ONC-001: Phase 2 · Patient Travel · 2026</h2>
+  <p>The study page shows the filtered results in HTML. The REST API returns the same selection as JSON, with emissions in kg CO₂e.</p>
+  <p><a class="button" href="{{ url_for('studies', q='ONC-001', phase=2, category=4, year=2026) }}">Open filtered study results</a></p>
+  <p><a class="button secondary" href="{{ url_for('api_studies', q='ONC-001', phase=2, category=4, year=2026) }}">Open matching REST API JSON</a></p>
 </section>
 <section class="panel">
   <h2>RESTful API implementation</h2>

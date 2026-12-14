@@ -18,7 +18,7 @@ The snapshot contains **12 studies and 360 emission records**. [Demo emissions C
 
 Filter **ONC-001 → Phase 2 → Patient Travel → 2026**. The result is one emission record, **5,497.92 kg CO₂e**.
 
-Select **API example** next to **About** to open the live ONC-001 JSON or view the Flask implementation on GitHub.
+Select **API example** next to **About**. **Open filtered study results** opens the HTML page directly, and **Open matching REST API JSON** returns the same selection. The page also links to the Flask implementation on GitHub.
 
 ```http
 GET /api/studies?q=ONC-001&phase=2&category=4&year=2026

@@ -4,7 +4,7 @@ neXtrial is a Flask/MySQL application for exploring fictional clinical-trial emi
 
 ## FHNW submission
 
-- [Setup and demo notes](TEACHER_README.md)
+- [Setup and demo notes](PROFESSOR_README.md)
 - [Demo emissions CSV](data/demo_emissions.csv): 360 records with study, phase, category and source details
 - [MySQL snapshot](sql/TrialGreenifier_demo_dump.sql) and [six relational CSVs](data/demo_snapshot/)
 
@@ -139,4 +139,4 @@ Local tests cover expected sums and filters, zero results, source traceability, 
 
 The Flask development server is intended for local demonstration. No public production deployment is configured. The optional `package.json` is only a managed-preview launcher after a POSIX `.venv` is installed; Node is not needed to run the application.
 
-The approved neXtrial icon is used in the header and browser tab. Existing database/schema names and teacher-export filenames retain their original names for compatibility. To update through GitHub Desktop, follow [the Windows update guide](docs/updating_windows.md).
+The approved neXtrial icon is used in the header and browser tab. Existing database and schema names are unchanged. To update through GitHub Desktop, follow [the Windows update guide](docs/updating_windows.md).

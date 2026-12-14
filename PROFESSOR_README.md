@@ -7,7 +7,7 @@ Flask/MySQL explorer for clinical-trial emissions, with a read-only REST API and
 Requires Python 3.11 or 3.12 and MySQL 8.
 
 1. Import [the demo dump](sql/TrialGreenifier_demo_dump.sql) into a fresh `trialgreenifier_demo` schema.
-2. Copy `teacher.env.example` to `.env` and set your MySQL connection credentials.
+2. Copy `professor.env.example` to `.env` and set your MySQL connection credentials.
 3. Run `python -m pip install -r requirements.txt` and `python -m flask --app app run`.
 
 Open http://127.0.0.1:5000. `GET /health` checks the database connection.

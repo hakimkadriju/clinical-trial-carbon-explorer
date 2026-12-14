@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def package():
-    output = ROOT/'submission/TrialGreenifier_teacher_package.zip'
+    output = ROOT/'submission/TrialGreenifier_professor_package.zip'
     output.parent.mkdir(exist_ok=True)
     paths = subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard'],cwd=ROOT,text=True).splitlines()
     excluded = {'.git','.venv','venv','instance','__pycache__','.pytest_cache','submission'}
@@ -29,7 +29,7 @@ def package():
             included.append(path.as_posix())
     with ZipFile(output) as archive:
         assert archive.testzip() is None
-        required = ['app.py','db.py','charts.py','seed.py','requirements.txt','TEACHER_README.md','teacher.env.example','sql/TrialGreenifier_demo_dump.sql','data/demo_snapshot/manifest.json']
+        required = ['app.py','db.py','charts.py','seed.py','requirements.txt','PROFESSOR_README.md','professor.env.example','sql/TrialGreenifier_demo_dump.sql','data/demo_snapshot/manifest.json']
         for path in required:
             assert archive.read('TrialGreenifier/'+path)==(ROOT/path).read_bytes()
         assert not any('/.venv/' in p or '/instance/' in p or p.endswith('/.env') for p in archive.namelist())

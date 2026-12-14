@@ -11,7 +11,7 @@
 </head>
 <body>
   <header class="header"><a class="brand" href="{{ url_for('home') }}"><img class="brand-icon" src="{{ url_for('static',filename='nextrial-icon.svg') }}" alt="" width="64" height="64"><span>Clinical trial emissions<br><strong>neXtrial</strong></span></a>
-    <nav aria-label="Main navigation"><a href="{{ url_for('home') }}" {% if request.endpoint=='home' %}aria-current="page"{% endif %}>Overview</a><a href="{{ url_for('studies') }}" {% if request.endpoint in ['studies','detail'] %}aria-current="page"{% endif %}>Explore studies</a><a href="{{ url_for('about') }}" {% if request.endpoint=='about' %}aria-current="page"{% endif %}>About</a></nav>
+    <nav aria-label="Main navigation"><a href="{{ url_for('home') }}" {% if request.endpoint=='home' %}aria-current="page"{% endif %}>Overview</a><a href="{{ url_for('studies') }}" {% if request.endpoint in ['studies','detail'] %}aria-current="page"{% endif %}>Explore studies</a><a href="{{ url_for('about') }}" {% if request.endpoint=='about' %}aria-current="page"{% endif %}>About</a><a href="{{ url_for('api_studies', q='ONC-001') }}">API example</a></nav>
     <a class="header-contact" href="{{ url_for('about') }}#contact">Contact</a>
   </header>
   <main id="main">{% block content %}{% endblock %}</main>

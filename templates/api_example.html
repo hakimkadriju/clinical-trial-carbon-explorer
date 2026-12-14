@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}API example · neXtrial{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">DEVELOPER DEMO</p>
+  <h1>REST API example</h1>
+  <p>Open a live JSON response for the fictional study ONC-001, or inspect the Flask code behind it.</p>
+</section>
+<section class="panel">
+  <h2>Try the ONC-001 request</h2>
+  <p><code>GET {{ url_for('api_studies', q='ONC-001') }}</code></p>
+  <p>This read-only endpoint returns matching studies, emission record counts and totals in kg CO₂e.</p>
+  <a class="button" href="{{ url_for('api_studies', q='ONC-001') }}">Open ONC-001 JSON</a>
+</section>
+<section class="panel">
+  <h2>RESTful API implementation</h2>
+  <p>See how Flask reads the query filters, queries the database and returns JSON.</p>
+  <a class="button secondary" href="https://github.com/hakimkadriju/clinical-trial-carbon-explorer/blob/main/app.py#L153-L189">View RESTful API implementation on GitHub</a>
+</section>
+{% endblock %}

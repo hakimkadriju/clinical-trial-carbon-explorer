@@ -280,6 +280,10 @@ def create_app(test_config=None):
         init_sqlite(path)
         click.echo('Created demo: 12 studies, 36 study phases, 25 source documents, 360 emissions records.')
 
+    @app.get('/api-example')
+    def api_example():
+        return render_template('api_example.html')
+
     return app
 
 
